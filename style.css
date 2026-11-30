@@ -1,0 +1,10 @@
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{
+  display:grid;place-items:center;text-align:center;padding:24px;
+  background:#0f2547;color:#fff;
+  font:18px/1.6 "Source Sans 3",system-ui,sans-serif;
+}
+h1{margin:0;font-weight:700;font-size:clamp(44px,9vw,76px);letter-spacing:.02em;line-height:1.05}
+.bar{display:block;width:64px;height:4px;border-radius:2px;background:#9bd234;margin:22px auto}
+p{margin:0;color:#c9d4e6}
