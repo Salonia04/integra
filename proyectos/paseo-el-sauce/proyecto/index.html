@@ -106,12 +106,12 @@ footer{padding:28px max(5vw,16px);border-top:1px solid var(--line);font-size:14p
 @media(max-width:600px){table.t{font-size:13px}.kpis b{font-size:24px}.bar{position:static;padding:8px;background:var(--navy2)}#v3d{height:auto}#v3d .stage{position:relative;height:380px}.hint{display:none}.brow{grid-template-columns:110px 1fr 74px;font-size:13px}}
 </style>
 <style id="volver-css">
-.volver-btn{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:2147483000;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(20,52,104,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(8,20,45,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,background .15s;text-decoration:none}
+.volver-btn{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:2147483000;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(20,52,104,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(8,20,45,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,background .15s;text-decoration:none}
 .volver-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .volver-btn:hover,.volver-btn:focus-visible{background:rgba(34,82,150,.68);transform:translateY(-1px);outline:none}
 /* deja lugar al botón para que no tape menús ni logos */
-.nav .wrap,nav.toc .scroll{padding-right:72px!important}
-.hero .top{padding-right:60px}
+.nav .wrap,nav.toc .scroll{padding-left:max(5vw,72px)!important}
+.hero .top{padding-left:0}
 </style>
 </head>
 <body>
