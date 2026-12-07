@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Paseo El Sauce · Plan de negocio</title>
+<meta name="claude:search" content="Plan de negocio de un desarrollo inmobiliario mixto con locales comerciales en naves metálicas, dúplex y un lote en reserva. Muestra presupuesto, ventas, flujo de fondos trimestral, retornos, comparación entre socios, riesgo con Monte Carlo y un simulador con palancas. Memorándum de inversión en azul marino y verde lima; business plan, feasibility study.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: desarrollista que rinde cuentas a sus socios: sobrio, directo, cada cifra con su supuesto, sin esconder lo flojo.
+   IDEA: el cuaderno de números de Paseo El Sauce, gemelo del memorándum de Les Versants: portada con la maqueta, luego las cuentas.
+   PICTURE: la vista aérea del conjunto; después, el flujo de fondos trimestral 2027–2030 como figura central.
+   COLOUR and TYPE: azul marino y verde lima de AZ INTEGRA; terracota solo para riesgo y egresos. Lexend + Source Sans 3.
+   LAYOUT: bandas a todo ancho, contenido a 1240px, índice desplazable arriba, tablas con números a la derecha. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--alt:light-dark(#f2f5ee,#121d31);--ink:light-dark(#16243d,#e8edf5);--mute:light-dark(#56627a,#9eabc2);--navy:#16243d;--lime:light-dark(#5f7a08,#b5d42c);--limef:#a6c61a;--terra:light-dark(#b8472f,#e0765c);--line:light-dark(#dfe4ea,#26344d);--card:light-dark(#ffffff,#101a2c);--bar:light-dark(#16243d,#8fa6c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:72ch}.mute{color:var(--mute)}.small{font-size:14px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.alt{background:var(--alt)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}td.n,th.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:700;border-top:2px solid var(--ink)}tr.neg td{color:var(--terra)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px)}
+.nav img{height:30px;flex:none;background:#fff;border-radius:4px;padding:3px 6px}
+.nav .scroll{display:flex;gap:4px;white-space:nowrap;scrollbar-width:none}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px;border-radius:6px;flex:none}.nav a:hover,.nav a:focus-visible{background:var(--alt);outline:none}
+@media(max-width:899px){.nav{position:relative}}
+</style>
+<nav class="nav"><div class="wrap"><img src="img/logo.png" alt="AZ INTEGRA"><div class="scroll">
+<a href="#tesis">Tesis</a><a href="#proyecto">Proyecto</a><a href="#capex">Presupuesto</a><a href="#ingresos">Ventas</a><a href="#flujo">Flujo</a><a href="#retornos">Retornos</a><a href="#socios">Socios</a><a href="#riesgo">Riesgo</a><a href="#simulador">Simulador</a><a href="#estructura">Estructura</a><a href="#recurrentes">Recurrentes</a><a href="#ruta">Hoja de ruta</a><a href="#supuestos">Supuestos</a>
+</div></div></nav>
+
+<style>
+.hero{position:relative;min-height:min(90vh,800px);display:grid;align-items:end;color:#fff;background:#0c1424}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,36,.1) 0%,rgba(12,20,36,.35) 45%,rgba(12,20,36,.94) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(36px,5.6vw,66px);max-width:18ch;font-weight:700;margin-bottom:.25em}
+.hero .lead{font-size:clamp(17px,1.6vw,21px);max-width:64ch;color:#dfe7f2}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;margin-top:26px}
+.kpis div{background:rgba(12,20,36,.74);padding:14px 16px}.kpis b{display:block;font:600 clamp(24px,2.6vw,34px)/1.1 Lexend,sans-serif;color:#c9e34a;white-space:nowrap}.kpis span{font-size:14px;color:#cfd8e6}
+.verdict{background:var(--navy);color:#eef2f8}
+.verdict .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);align-items:start}
+.verdict h2{color:#fff;font-size:clamp(24px,2.8vw,34px)}.verdict p{color:#d0d8e6}.verdict b{color:#c9e34a}
+@media(max-width:800px){.verdict .wrap{grid-template-columns:1fr}}
+</style>
+<header class="hero">
+<img src="img/VCP_Render_01_Aerea.jpg" alt="Vista aérea de Paseo El Sauce: locales sobre Calle Roma, dúplex detrás y el arroyo">
+<div class="wrap">
+<p style="color:#c9e34a;font-weight:600;margin-bottom:.4em">Plan de negocio para socios · Calle Roma, Villa Carlos Paz · diciembre 2026</p>
+<h1>Paseo El Sauce</h1>
+<p class="lead">20 locales en naves metálicas sobre Calle Roma y 24 dúplex detrás, sobre el terreno de Daniel. Las cuentas del desarrollo, quién pone qué, quién gana cuánto y qué tiene que pasar para que valga la pena.</p>
+<div class="kpis" id="heroKpis"></div>
+</div>
+</header>
+
+<section class="band verdict"><div class="wrap">
+<h2>La conclusión en pocas líneas</h2>
+<div id="verdict"></div>
+</div></section>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,44px)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.pt{border-top:3px solid var(--limef);padding-top:14px}.pt h3{margin-bottom:.35em}.pt p{font-size:16px;margin:0}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band" id="tesis"><div class="wrap">
+<h2>Por qué este negocio</h2>
+<p class="mute">El terreno vale más con un frente comercial que vendido en lotes, siempre que la obra se haga por etapas y la preventa la vaya financiando.</p>
+<div class="grid4" style="margin-top:26px">
+<div class="pt"><h3>Un frente que hoy no rinde</h3><p>Casi 156 m sobre Calle Roma, un corredor con autoservicio, farmacia y club a pocas cuadras. En lotes, ese frente se vende al mismo precio que el fondo.</p></div>
+<div class="pt"><h3>Precio de referencia en la misma calle</h3><p>El proyecto comercial de referencia sobre Roma ofrece locales de 50 m² a USD 1.200/m² de contado y USD 1.400/m² financiado. Tomamos USD 1.300/m² de promedio para locales de 60 m² con cochera.</p></div>
+<div class="pt"><h3>Obra barata, producto vistoso</h3><p>Naves metálicas a ≈ USD 460/m² con fachada vidriada, galería y color por pabellón. La vivienda se hace en tiras de cuatro dúplex que comparten medianeras y cubierta.</p></div>
+<div class="pt"><h3>Terreno sin desembolso</h3><p>Daniel aporta el terreno, valuado en USD 500.000, y cobra primero ese valor y después una parte de la ganancia. El dinero de los inversores va todo a obra.</p></div>
+</div>
+<p class="src">Mercado: un local nuevo de 60 m² en Carlos Paz Sierras publicado en USD 110.000; locales en Paseo Quattro a ≈ USD 1.400/m²; dúplex de 2 dormitorios con cochera publicados entre USD 1.140 y 1.490/m² (Mudafy, Argenprop y Mercado Libre, nov–dic 2026). Detalle en Supuestos.</p>
+</div></section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start}.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block;background:#f5f6f0}
+.gal img.plan{object-fit:contain}
+.gal figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.btn:focus-visible{outline:3px solid var(--limef);outline-offset:2px}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .btn.on{background:#c9e34a;color:#16243d;border-color:#c9e34a}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:26px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.unit h3{font-size:18px}.unit p{font-size:15px;margin:0}
+.unit .tag{display:inline-block;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--limef) 22%,transparent);padding:2px 9px;border-radius:20px;margin-bottom:8px}
+</style>
+<section class="band alt" id="proyecto"><div class="wrap">
+<h2>El proyecto que se evalúa</h2>
+<p>Es el anteproyecto ya presentado, con una decisión que sale de este análisis: <b>el Lote 100, detrás del arroyo, queda como reserva y se valúa como venta en bloque</b>. Lotearlo en 13 lotes casi no deja ganancia, porque el vado, la calle, las redes y el club cuestan alrededor de USD 33.000 por lote, casi lo mismo que su precio de venta. El loteo sigue disponible como escenario y en el simulador.</p>
+<div class="galnav"><button class="btn" id="gPrev" aria-label="Imagen anterior">‹</button><button class="btn" id="gNext" aria-label="Imagen siguiente">›</button></div>
+<div class="gal" id="gal">
+<figure><img src="img/VCP_Render_02_Frente_comercial.jpg" alt="Frente comercial sobre Calle Roma"><figcaption>Frente comercial: cuatro pabellones de cinco locales con estacionamiento propio.</figcaption></figure>
+<figure><img src="img/VCP_Render_03_Plaza_atardecer.jpg" alt="Plaza del Sauce al atardecer"><figcaption>La Plaza del Sauce, en la curva de Calle Roma.</figcaption></figure>
+<figure><img src="img/VCP_Render_04_Duplex_y_parque.jpg" alt="Dúplex y parque lineal"><figcaption>24 dúplex en tiras de cuatro, con el arroyo como parque.</figcaption></figure>
+<figure><img src="img/plano.jpg" class="plan" alt="Plano de implantación"><figcaption>Implantación sobre la mensura (Lotes 100, 101 y 102).</figcaption></figure>
+<figure><img src="img/VCP_Render_05_Lotes_etapa2.jpg" alt="Lote 100 loteado"><figcaption>El Lote 100 loteado (escenario alternativo).</figcaption></figure>
+</div>
+<div class="units">
+<div class="unit"><span class="tag">Producto 1 · Comercio</span><h3>20 locales de 60,5 m²</h3><p>Cuatro pabellones de nave metálica con galería y cochera. Entrepiso opcional de 30 m² (lo toma la mitad de los compradores). Preventa con 40 % de anticipo y 18 cuotas.</p></div>
+<div class="unit"><span class="tag">Producto 2 · Vivienda</span><h3>24 dúplex de 92 m²</h3><p>2 dormitorios, patio y cochera, en dos tandas de 12. Venta en pozo con 30 % de anticipo y saldo en cuotas hasta la entrega.</p></div>
+<div class="unit"><span class="tag">Producto 3 · Reserva</span><h3>Lote 100 (9.652 m²)</h3><p>Se vende en bloque cuando el paseo ya funciona (2029) o se lotea si el mercado paga más de USD 85/m² por lote con servicios.</p></div>
+<div class="unit"><span class="tag">Para AZ INTEGRA</span><h3>Servicios y recurrentes</h3><p>Gerenciamiento de obra, instalaciones de FERMAG, techos solares, monitoreo y administración del conjunto después de vender.</p></div>
+</div>
+</div></section>
+
+<style>
+.cap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.cap{grid-template-columns:1fr}}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.bar i{grid-column:1/-1;height:12px;border-radius:0 3px 3px 0;background:transparent;overflow:hidden;display:block}.bar i b{display:block;height:100%;background:var(--bar);border-radius:0 3px 3px 0}
+.bar i b.l{background:var(--limef)}.bar i b.t{background:var(--terra)}.bar span:last-of-type{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(34px,4vw,52px)/1 Lexend,sans-serif;white-space:nowrap}
+</style>
+<section class="band" id="capex"><div class="wrap">
+<h2 id="capexTitle">Presupuesto</h2>
+<p>Costo directo de obra más proyecto, gerenciamiento e imprevistos, en dólares sin IVA y a precios de Córdoba de fines de 2026. No incluye el terreno (aporte de Daniel), la comercialización ni los impuestos sobre las ventas, que se calculan sobre los cobros.</p>
+<div class="cap" style="margin-top:22px">
+<div class="scroll"><table class="stack" id="capexTable"><thead><tr><th>Rubro</th><th class="n">m²</th><th class="n">USD/m²</th><th class="n">USD</th><th class="n">Obra</th></tr></thead><tbody></tbody></table></div>
+<div>
+<p class="mute" style="margin-bottom:4px">Inversión sin terreno</p><div class="big" id="capexBig"></div>
+<p class="small mute" id="capexPer" style="margin-top:6px"></p>
+<h3 style="margin-top:26px">Dónde va cada dólar</h3>
+<div class="bars" id="capexBars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="ingresos"><div class="wrap">
+<h2 id="revTitle">Ventas</h2>
+<p>La lista de precios se escalona: arranca un 8 % por debajo del promedio en la preventa y termina un 8 % por encima, como hace la referencia de la misma calle. Las cifras son promedios de toda la venta.</p>
+<div class="grid2" style="margin-top:22px">
+<div class="scroll"><table class="stack" id="salesTable"><thead><tr><th>Producto</th><th class="n">Unid.</th><th class="n">Precio prom.</th><th class="n">Por unidad</th><th class="n">Ventas</th></tr></thead><tbody></tbody></table></div>
+<div><h3>Cuánto deja cada producto</h3><div class="bars" id="prodBars"></div>
+<p class="small mute" style="margin-top:10px">Margen antes del terreno y de Ganancias, después de obra, infraestructura asignada, proyecto, gerenciamiento, imprevistos, comercialización e impuestos sobre ventas. La infraestructura de la etapa 1 se reparte 60 % locales y 40 % dúplex.</p></div>
+</div>
+</div></section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:2;white-space:nowrap}
+</style>
+<section class="band" id="flujo"><div class="wrap">
+<h2 id="flowTitle">Flujo de fondos trimestral</h2>
+<p>La obra arranca en el tercer trimestre de 2027, cuando ya están aprobado el uso comercial y abierta la preventa. Los pabellones C y D, los dúplex y la etapa 2 empiezan solo cuando se cumplen las puertas de venta (ver Estructura): si las ventas se atrasan, la obra también se corre.</p>
+<div class="legend"><span><i style="background:var(--limef)"></i>Cobros</span><span><i style="background:var(--terra)"></i>Egresos (obra, gestión, comercialización e impuestos)</span><span><i style="background:var(--ink);height:2px"></i>Caja acumulada sin terreno</span></div>
+<div class="fig" id="flowFig" style="min-height:380px"><svg role="img" aria-label="Flujo de fondos trimestral"></svg><div class="tip" id="flowTip"></div></div>
+<details style="margin-top:14px"><summary>Ver tabla trimestral completa</summary>
+<div class="scroll"><table id="flowTable" style="font-size:14px;min-width:900px"></table></div></details>
+</div></section>
+
+<style>
+.ret{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0 30px}
+.ret div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.ret b{display:block;font:600 28px/1.1 Lexend,sans-serif;white-space:nowrap}.ret span{font-size:14px;color:var(--mute)}
+</style>
+<section class="band alt" id="retornos"><div class="wrap">
+<h2 id="retTitle">Retornos</h2>
+<p id="retLead"></p>
+<div class="ret" id="retKpis"></div>
+<h3>Escenarios</h3>
+<div class="scroll"><table class="stack" id="scenTable"><thead><tr><th>Escenario</th><th>Qué cambia</th><th class="n">Ganancia neta</th><th class="n">TIR proyecto</th><th class="n">TIR inversor</th><th class="n">Capital máx.</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" style="margin-top:10px">Ganancia neta: después del terreno y de Ganancias. TIR proyecto: anual en dólares, con el terreno como inversión inicial. TIR inversor: flujo del dinero aportado por los inversores según la cascada. Capital máx.: dinero que hay que poner en el peor momento.</p>
+</div></section>
+
+<style>
+.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:18px;margin-top:22px}
+.party{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}
+.party h3{font-size:19px}.party .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.party .row b{font-variant-numeric:tabular-nums;white-space:nowrap}
+.party .row.hi b{color:var(--lime)}
+</style>
+<section class="band" id="socios"><div class="wrap">
+<h2>Qué gana cada socio, comparado con vender 40 lotes</h2>
+<p>El esquema original es vender el terreno en 40 lotes a USD 24.000, con USD 4.000 por lote para INTEGRA. Pero esos lotes necesitan calles, redes y el vado. Con nuestros costos, la infraestructura de 40 lotes ronda los USD 11.000 por lote, así que lo que realmente queda para el terreno es bastante menos de lo que parece.</p>
+<div class="parties" id="parties"></div>
+<p class="small mute" style="margin-top:12px">Montos totales sin descontar, en dólares constantes. El esquema de 40 lotes supone que la infraestructura se paga con las mismas ventas; no incluye impuesto a las ganancias.</p>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:clamp(20px,3vw,40px);margin-top:10px}
+</style>
+<section class="band alt" id="riesgo"><div class="wrap">
+<h2 id="riskTitle">Riesgo: Monte Carlo y valor en riesgo</h2>
+<p>Simulamos 3.000 futuros posibles moviendo a la vez el costo de obra, los precios de locales, dúplex y Lote 100, la demora en arrancar las ventas y la velocidad de venta. Los rangos están sesgados a la baja a propósito: el sobrecosto puede llegar a +25 % y el ahorro solo a −8 %; los precios pueden caer hasta 15–25 % y subir solo 10–12 %.</p>
+<div class="ret" id="riskKpis"></div>
+<div class="risk">
+<div><h3>Distribución de la ganancia neta</h3><div class="fig" id="histFig" style="min-height:300px"><svg role="img" aria-label="Histograma de ganancia neta simulada"></svg><div class="tip" id="histTip"></div></div></div>
+<div><h3>Qué mueve el VAN (±10 % en cada variable)</h3><div class="fig" id="tornFig" style="min-height:300px"><svg role="img" aria-label="Gráfico de tornado de sensibilidad"></svg></div></div>
+</div>
+<p id="riskNote" style="margin-top:18px"></p>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 22px}
+.ctl label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;color:var(--lime);font-weight:700}
+.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:#86a312;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.simout{background:var(--navy);color:#fff;border-radius:12px;padding:22px;position:sticky;top:80px}
+.simout .big{color:#c9e34a}.simout dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:18px 0 0;font-size:15px}.simout dt{color:#cfd8e6}.simout dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+@media(max-width:900px){.simout{position:static}}
+</style>
+<section class="band" id="simulador"><div class="wrap">
+<h2>Simulador: pruebe sus propios supuestos</h2>
+<p>Mueva las palancas y el modelo completo se recalcula: ventas, cobros, obra, impuestos, cascada entre socios y retornos.</p>
+<div class="sim" style="margin-top:20px">
+<div>
+<div class="ctl" id="ctl">
+<label for="v_cap">Costo de obra vs. presupuesto<output id="o_cap"></output><input type="range" id="v_cap" min="-15" max="30" step="1" value="0"></label>
+<label for="v_loc">Precio de los locales (USD/m²)<output id="o_loc"></output><input type="range" id="v_loc" min="900" max="1600" step="25" value="1300"></label>
+<label for="v_dup">Precio de los dúplex (USD/m²)<output id="o_dup"></output><input type="range" id="v_dup" min="1000" max="1700" step="25" value="1350"></label>
+<label for="v_dupc">Costo de obra del dúplex (USD/m²)<output id="o_dupc"></output><input type="range" id="v_dupc" min="600" max="950" step="10" value="740"></label>
+<label for="v_delay">Demora en las ventas (trimestres)<output id="o_delay"></output><input type="range" id="v_delay" min="0" max="4" step="1" value="0"></label>
+<label for="v_land">Valor de aporte del terreno<output id="o_land"></output><input type="range" id="v_land" min="300000" max="1000000" step="25000" value="500000"></label>
+<label for="v_keep">Locales que se quedan en renta<output id="o_keep"></output><input type="range" id="v_keep" min="0" max="6" step="1" value="0"></label>
+<label for="v_lot">Lote 100 en bloque (USD/m²)<output id="o_lot"></output><input type="range" id="v_lot" min="8" max="35" step="1" value="18"></label>
+<label for="v_rate">Tasa de descuento<output id="o_rate"></output><input type="range" id="v_rate" min="8" max="18" step="0.5" value="12"></label>
+</div>
+<div style="margin-top:18px"><p style="font-size:15px;font-weight:600;margin:0 0 6px">Lote 100</p><div class="seg"><button class="btn on" id="m_bl" type="button">Venta en bloque</button><button class="btn" id="m_lo" type="button">Loteo de 13 lotes (USD 70/m²)</button><button class="btn" id="reset" type="button">Restablecer</button></div></div>
+</div>
+<div class="simout" aria-live="polite">
+<p style="margin:0;color:#cfd8e6">Ganancia neta del proyecto</p><div class="big" id="s_profit"></div>
+<dl id="s_dl"></dl>
+</div>
+</div>
+</div></section>
+
+<style>
+.flow{display:grid;gap:10px;margin-top:10px}.flow div{border-left:3px solid var(--limef);padding:4px 0 4px 14px}.flow h3{font-size:16px;margin-bottom:2px}.flow p{font-size:15px;margin:0}
+</style>
+<section class="band alt" id="estructura"><div class="wrap">
+<h2>Estructura propuesta</h2>
+<div class="grid2">
+<div>
+<p><b>Vehículo.</b> Un fideicomiso inmobiliario al costo (o una sociedad de propósito específico) al que Daniel transfiere el terreno. El fideicomiso contrata la obra, vende las unidades y reparte el resultado. Las ventas se instrumentan con boletos que el fideicomiso firma como dueño.</p>
+<p><b>Aportes.</b> Daniel aporta el terreno, valuado en <span class="landT"></span>. Los inversores ponen el dinero que haga falta en cada trimestre (capital máximo <span class="peakT"></span>). AZ INTEGRA aporta el proyecto, la gestión comercial y el gerenciamiento de obra, y cobra un 8 % de la obra.</p>
+<p><b>Cascada.</b> Con cada cobro: 1) se devuelve el capital de los inversores; 2) se le paga a Daniel el valor del terreno; 3) la ganancia que queda se reparte 20 % para INTEGRA y 80 % entre Daniel e inversores, en proporción al terreno y al capital aportado.</p>
+<p><b>Alternativa para Daniel.</b> En lugar de cobrar en efectivo, puede tomar unidades (locales o dúplex) a precio de costo por el valor de su terreno. Así se reduce el capital que necesitan poner los inversores.</p>
+</div>
+<div>
+<h3>Uso de los fondos</h3>
+<div class="bars" id="useBars"></div>
+<h3 style="margin-top:24px">Puertas para liberar la obra</h3>
+<div class="flow">
+<div><h3>Puerta 0 · antes de todo</h3><p>Factibilidad municipal del uso comercial (zona R4, uso condicionado), visación de la línea de ribera por la APRHI y factibilidad de agua, cloacas y energía.</p></div>
+<div><h3>Puerta 1 · pabellones A y B</h3><p>8 locales reservados con anticipo antes de iniciar la obra.</p></div>
+<div><h3>Puerta 2 · pabellones C y D y dúplex tanda 1</h3><p>14 locales vendidos y 6 dúplex reservados.</p></div>
+<div><h3>Puerta 3 · dúplex tanda 2</h3><p>9 de los primeros 12 dúplex vendidos.</p></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<section class="band" id="recurrentes"><div class="wrap">
+<h2>Lo que queda para AZ INTEGRA después de vender</h2>
+<p>Además del 8 % de gerenciamiento y la participación del 20 %, el conjunto deja negocios propios de INTEGRA y FERMAG que siguen facturando cuando ya no queda nada por vender. Son estimaciones iniciales, separadas del flujo del fideicomiso.</p>
+<div class="scroll" style="margin-top:18px"><table class="stack" id="recTable"><thead><tr><th>Negocio</th><th>Supuesto</th><th class="n">Inversión</th><th class="n">Ingreso neto/año</th></tr></thead><tbody></tbody></table></div>
+</div></section>
+
+<style>
+.foda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:18px}
+.foda div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.foda ul{margin:0;padding-left:18px;font-size:15px}.foda li{margin:4px 0}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:16px}
+.tl div{border-top:3px solid var(--navy);padding-top:10px}.tl b{font-family:Lexend,sans-serif}.tl p{font-size:15px;margin:4px 0 0}
+:root[data-theme=dark] .tl div{border-top-color:#8fa6c9}
+</style>
+<section class="band alt" id="ruta"><div class="wrap">
+<h2>Fortalezas, riesgos y cómo los mitigamos</h2>
+<div class="foda">
+<div><h3>Fortalezas</h3><ul><li>Terreno propio de un socio, sin desembolso.</li><li>Frente de 156 m sobre un corredor con movimiento.</li><li>Anteproyecto, maqueta 3D y números ya hechos.</li><li>Instalaciones, energía y tecnología hechas en casa por FERMAG.</li></ul></div>
+<div><h3>Oportunidades</h3><ul><li>Referencia de precio en la misma calle.</li><li>Demanda turística de alquiler todo el año en Carlos Paz.</li><li>Locales ancla y renta para socios que quieran quedarse con unidades.</li></ul></div>
+<div><h3>Debilidades</h3><ul><li>Margen ajustado: la ganancia es sensible al costo de obra y al precio de los dúplex.</li><li>El Lote 100 solo tiene salida por el pasillo y el vado.</li><li>Marca nueva en desarrollo inmobiliario.</li></ul></div>
+<div><h3>Amenazas y mitigantes</h3><ul><li>Uso comercial no aprobado → Puerta 0 antes de invertir.</li><li>Inundabilidad → estudio hidráulico y cotas de piso.</li><li>Sobrecosto → naves cotizadas con dos proveedores, 7 % de imprevistos y gerenciamiento a costo + fee.</li><li>Ventas lentas → la obra avanza solo con las puertas cumplidas.</li></ul></div>
+</div>
+<h2 style="margin-top:48px">Hoja de ruta</h2>
+<div class="tl">
+<div><b>2027 T1–T2</b><p>Factibilidad de uso, línea de ribera, servicios, proyecto ejecutivo, fideicomiso y lanzamiento de la preventa de locales.</p></div>
+<div><b>2027 T3 – 2028 T1</b><p>Infraestructura del frente y pabellones A y B.</p></div>
+<div><b>2028</b><p>Pabellones C y D, plaza, calle interna y primera tanda de dúplex. Lanzamiento de dúplex en pozo.</p></div>
+<div><b>2029</b><p>Segunda tanda de dúplex y entregas. Venta en bloque (o loteo) del Lote 100.</p></div>
+<div><b>2030</b><p>Cobro de saldos, cierre del fideicomiso y paso a administración.</p></div>
+</div>
+</div></section>
+
+<style>.sup p{max-width:none}.sup{columns:2 420px;column-gap:44px}.sup p{break-inside:avoid}</style>
+<section class="band" id="supuestos"><div class="wrap">
+<h2>Supuestos y límites de este análisis</h2>
+<div class="sup">
+<p><b>Moneda.</b> Dólares constantes, sin IVA. Períodos trimestrales desde 2027 T1. Los costos en pesos se suponen ajustados al dólar; el riesgo de desfase está en el rango de sobrecosto de la simulación.</p>
+<p><b>Precios de venta.</b> Locales USD 1.300/m² promedio (referencia sobre Roma: USD 1.200 de contado y 1.400 financiado). Dúplex USD 1.350/m² promedio (≈ USD 124.000), dentro del rango publicado de USD 1.140–1.490/m² para dúplex de 2 dormitorios en Carlos Paz. Entrepiso USD 13.000. Lote 100 en bloque a USD 18/m² en 2029 T1.</p>
+<p><b>Costos de obra.</b> Nave metálica USD 460/m² entregada en gris; galerías USD 220/m²; dúplex USD 740/m² (tradicional racionalizada o steel frame); infraestructura de la etapa 1 USD 450.000 (pavimentos, redes, alumbrado, plaza). Proyecto y aprobaciones 5 %, gerenciamiento 8 %, imprevistos 7 %.</p>
+<p><b>Ventas y cobros.</b> Locales vendidos entre 2027 T2 y 2028 T4, con 40 % de anticipo y 6 cuotas trimestrales. Dúplex entre 2028 T1 y 2029 T4, con 30 % de anticipo y saldo hasta la entrega (2029 T3). Comercialización 3 % e impuestos sobre ventas 4 %, sobre los cobros.</p>
+<p><b>Terreno.</b> 23.629 m² aportados por Daniel y valuados en USD 500.000 (≈ USD 21/m²). Como comparación, el esquema de 40 lotes deja unos USD <span class="origNet"></span> netos de infraestructura.</p>
+<p><b>Impuestos.</b> Ganancias 35 % sobre la utilidad del proyecto. Si el fideicomiso es al costo, el impuesto lo pagan los socios según su situación: hay que validarlo con el contador.</p>
+<p><b>Lote 100 loteado.</b> 13 lotes, 6.664 m² vendibles a USD 70/m², y USD 354.000 de infraestructura (vado, calle con rotonda, redes, club simple y parque).</p>
+<p><b>Qué no es.</b> Es un modelo de prefactibilidad con presupuesto aproximado (±20 %). Antes de comprometer capital faltan la factibilidad de uso, el estudio hidráulico, cotizaciones firmes de naves y dúplex, la tasación de dos inmobiliarias locales y la estructura legal y fiscal.</p>
+</div>
+<p class="small mute" style="margin-top:20px">AZ INTEGRA · Ingeniería y Gestión de Proyectos · Córdoba, diciembre de 2026. Documento preliminar para conversaciones entre socios; no constituye oferta pública.</p>
+</div></section>
+
+<script src="model.js"></script>
+<script>
+{
+const M = window.PSModel;
+const nf = (d) => new Intl.NumberFormat("es-AR", { maximumFractionDigits: d, minimumFractionDigits: d });
+const usd = (x) => (x < 0 ? "−" : "") + "USD " + nf(0).format(Math.round(Math.abs(x)));
+const ku = (x) => (x < 0 ? "−" : "") + nf(0).format(Math.round(Math.abs(x) / 1000)) + " k";
+const musd = (x, d = 2) => (x < 0 ? "−" : "") + "USD " + nf(d).format(Math.abs(x) / 1e6) + " M";
+const pct = (x, d = 1) => (isNaN(x) ? "n/d" : (x < 0 ? "−" : "") + nf(d).format(Math.abs(x) * 100) + " %");
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const B = M.run();
+const C = B.C, P = B.p, O = M.original();
+const LOT = (() => { const p = M.clone(M.BASE); p.l100 = "loteo"; return M.run(p); })();
+
+// ---------- hero + veredicto ----------
+$("heroKpis").innerHTML = [
+  [musd(B.salesTot), "ventas totales"],
+  [musd(C.total), "inversión sin terreno"],
+  [musd(B.profit), "ganancia neta"],
+  [pct(B.irr), "TIR del proyecto en USD"],
+  [musd(-B.peakEq), "capital máximo a aportar"],
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+$("verdict").innerHTML = `
+<p><b>Sí conviene más que vender 40 lotes, pero el margen es ajustado.</b> Con precios de mercado y obra económica, el proyecto vende ${musd(B.salesTot)}, le paga a Daniel ${musd(P.land)} por el terreno y deja ${musd(B.profit)} de ganancia neta (TIR ${pct(B.irr)} en dólares). Daniel termina con ${musd(B.danTot)} y AZ INTEGRA con ${musd(B.azTot)}. En el esquema de 40 lotes, después de pagar la infraestructura, quedan unos ${musd(O.net)} para repartir.</p>
+<p><b>Tres condiciones para que funcione:</b> vender los dúplex a USD 1.350/m² o más y construirlos a USD 740/m² o menos; no lotear el Lote 100 (venderlo en bloque o dejarlo de reserva); y avanzar la obra solo cuando se cumplen las puertas de preventa. Con los precios conservadores del anteproyecto (locales a 1.150 y dúplex a 1.250), el proyecto pierde plata: ver Escenarios.</p>`;
+document.querySelectorAll(".landT").forEach((e) => (e.textContent = usd(P.land)));
+document.querySelectorAll(".peakT").forEach((e) => (e.textContent = usd(-B.peakEq)));
+document.querySelectorAll(".origNet").forEach((e) => (e.textContent = nf(0).format(Math.round(O.net / 1000) * 1000)));
+
+// ---------- galería ----------
+const gal = $("gal");
+const step = (d) => gal.scrollBy({ left: d * gal.firstElementChild.getBoundingClientRect().width, behavior: "smooth" });
+$("gPrev").onclick = () => step(-1); $("gNext").onclick = () => step(1);
+gal.tabIndex = 0; gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+// ---------- presupuesto ----------
+$("capexTitle").textContent = `Presupuesto: ${musd(C.total)} sin terreno`;
+const crow = (n, m2, u, a, cls = "") => `<tr class="${cls}"><td>${n}</td><td class="n">${m2 ? nf(0).format(m2) : ""}</td><td class="n">${u ? nf(0).format(u) : ""}</td><td class="n">${a ? usd(a) : ""}</td><td class="n">${a ? pct(a / C.obra, 0) : ""}</td></tr>`;
+let rows = C.lines.map((l) => crow(esc(l.n), l.m2, l.usd ? l.usd * P.costF : 0, l.cost)).join("");
+rows += crow("Entrepisos opcionales (" + Math.round(P.loc.n * P.ent.take) + " × 30 m²)", Math.round(P.loc.n * P.ent.take) * 30, P.ent.cost / 30, C.entC);
+rows += `<tr class="tot"><td>Obra directa</td><td></td><td></td><td class="n">${usd(C.obra + C.entC)}</td><td></td></tr>`;
+rows += crow("Proyecto, estudios y aprobaciones (5 %)", 0, 0, C.soft) + crow("Gerenciamiento y dirección de obra AZ INTEGRA (8 %)", 0, 0, C.ger) + crow("Imprevistos (7 %)", 0, 0, C.cont);
+rows += `<tr class="tot"><td>Inversión sin terreno</td><td></td><td></td><td class="n">${usd(C.total)}</td><td></td></tr>`;
+$("capexTable").tBodies[0].innerHTML = rows;
+$("capexBig").textContent = musd(C.total);
+$("capexPer").textContent = `≈ USD ${nf(0).format(C.total / (P.loc.n * P.loc.m2 + P.dup.n * P.dup.m2))} por m² vendible (locales y dúplex), sin terreno.`;
+const groups = [
+  ["Dúplex", C.lines.filter((l) => l.id.startsWith("dup") || l.id === "coch").reduce((a, l) => a + l.cost, 0)],
+  ["Locales y entrepisos", C.lines.filter((l) => l.id.startsWith("pab")).reduce((a, l) => a + l.cost, 0) + C.entC],
+  ["Infraestructura del frente", C.lines.filter((l) => l.id === "infra1").reduce((a, l) => a + l.cost, 0)],
+  ["Gestión, proyecto e imprevistos", C.soft + C.ger + C.cont],
+];
+const gmax = Math.max(...groups.map((g) => g[1]));
+$("capexBars").innerHTML = groups.map(([k, v]) => `<div class="bar"><span>${k}</span><span>${musd(v)} · ${pct(v / C.total, 0)}</span><i><b style="width:${(v / gmax) * 100}%"></b></i></div>`).join("");
+
+// ---------- ventas ----------
+const srow = (n, u, pr, pu, v) => `<tr><td>${n}</td><td class="n">${u}</td><td class="n">${pr}</td><td class="n">${pu}</td><td class="n">${usd(v)}</td></tr>`;
+let st = srow(`Locales de ${nf(1).format(P.loc.m2)} m²`, B.nLoc, `USD ${nf(0).format(P.loc.usd)}/m²`, usd(P.loc.m2 * P.loc.usd), B.sales.loc);
+st += srow("Entrepisos opcionales", Math.round(B.nLoc * P.ent.take), "", usd(P.ent.price), B.sales.ent);
+st += srow(`Dúplex de ${P.dup.m2} m²`, P.dup.n, `USD ${nf(0).format(P.dup.usd)}/m²`, usd(P.dup.m2 * P.dup.usd), B.sales.dup);
+st += srow("Lote 100 en bloque (9.652 m²)", 1, `USD ${P.bloque.usd}/m²`, usd(B.sales.lot), B.sales.lot);
+st += `<tr class="tot"><td>Total</td><td></td><td></td><td></td><td class="n">${usd(B.salesTot)}</td></tr>`;
+$("salesTable").tBodies[0].innerHTML = st;
+$("revTitle").textContent = `Ventas: ${musd(B.salesTot)}`;
+function prodMargins(r) {
+  const p = r.p, Cc = r.C, ov = 1 + p.soft + p.feeGer + p.conting, ct = p.comm + p.taxSales;
+  const L = (id) => Cc.lines.filter((l) => l.id === id).reduce((a, l) => a + l.cost, 0);
+  const inf = L("infra1");
+  const loc = r.sales.loc + r.sales.ent - ((L("pabAB") + L("pabCD") + Cc.entC + inf * 0.6) * ov) - (r.sales.loc + r.sales.ent) * ct;
+  const dup = r.sales.dup - ((L("dup1") + L("dup2") + L("coch") + inf * 0.4) * ov) - r.sales.dup * ct;
+  const lot = r.sales.lot - L("infra2") * ov - r.sales.lot * ct;
+  return [["Locales y entrepisos", loc, r.sales.loc + r.sales.ent], ["Dúplex", dup, r.sales.dup], [p.l100 === "bloque" ? "Lote 100 en bloque" : "Lote 100 loteado", lot, r.sales.lot]];
+}
+const pm = prodMargins(B).concat([["Lote 100 si se lotea", prodMargins(LOT)[2][1], LOT.sales.lot]]);
+const pmax = Math.max(...pm.map((x) => Math.abs(x[1])));
+$("prodBars").innerHTML = pm.map(([k, v, s]) => `<div class="bar"><span>${k}</span><span>${usd(v)} · ${pct(v / s, 0)} de sus ventas</span><i><b class="${v < 0 ? "t" : "l"}" style="width:${(Math.abs(v) / pmax) * 100}%"></b></i></div>`).join("");
+
+// ---------- flujo ----------
+function drawFlow() {
+  const s = $("flowFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const R = B.rows, padL = W < 520 ? 44 : 64, padR = 12, padT = 16, padB = 40, iw = W - padL - padR, ih = H - padT - padB;
+  const inc = R.map((r) => r.inc), out = R.map((r) => -(r.cost + r.tax)), cum = R.map((r) => r.cumEx);
+  const max = Math.max(...inc, ...cum, 0) * 1.08, min = Math.min(...out, ...cum, 0) * 1.08;
+  const y = (v) => padT + ((max - v) / (max - min)) * ih, bw = iw / R.length, x = (i) => padL + i * bw;
+  const step = 500000, ticks = []; for (let t = Math.ceil(min / step) * step; t <= max; t += step) ticks.push(t);
+  let g = ticks.map((t) => `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${nf(1).format(t / 1e6)} M</text>`).join("");
+  g += R.map((r, i) => `<rect x="${x(i) + bw * 0.18}" y="${y(inc[i])}" width="${bw * 0.64}" height="${Math.max(0, y(0) - y(inc[i]))}" fill="var(--limef)" rx="2"/><rect x="${x(i) + bw * 0.18}" y="${y(0) + 1}" width="${bw * 0.64}" height="${Math.max(0, y(out[i]) - y(0) - 1)}" fill="var(--terra)" rx="2"/>`).join("");
+  g += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)" stroke-width="1"/>`;
+  g += `<polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${R.map((r, i) => `${x(i) + bw / 2},${y(cum[i])}`).join(" ")}"/>`;
+  g += R.map((r, i) => `<circle cx="${x(i) + bw / 2}" cy="${y(cum[i])}" r="3.5" fill="var(--ink)"/>`).join("");
+  const every = W < 700 ? 4 : 2;
+  g += R.map((r, i) => (i % every === 0 ? `<text x="${x(i) + bw / 2}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--mute)">${W < 700 ? r.label.replace(" T1", "") : r.label}</text>` : "")).join("");
+  const mi = cum.indexOf(Math.min(...cum));
+  g += `<text x="${x(mi) + bw / 2}" y="${y(cum[mi]) + 20}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">mínimo ${musd(cum[mi], 2)}</text>`;
+  g += R.map((r, i) => `<rect x="${x(i)}" y="${padT}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`).join("");
+  s.innerHTML = g;
+  const tip = $("flowTip");
+  s.querySelectorAll("rect[data-i]").forEach((el) => { el.addEventListener("pointerenter", () => { const r = R[+el.dataset.i]; tip.innerHTML = `<b>${r.label}</b><br>Cobros ${usd(r.inc)}<br>Egresos ${usd(r.cost + r.tax)}<br>Acumulado ${usd(r.cumEx)}`; tip.style.display = "block"; const bx = +el.getAttribute("x"); tip.style.left = Math.min(W - 180, bx + bw) + "px"; tip.style.top = "10px"; }); el.addEventListener("pointerleave", () => (tip.style.display = "none")); });
+}
+const roFlow = new ResizeObserver(drawFlow); roFlow.observe($("flowFig"));
+const ft = $("flowTable");
+const frow = (k, f, cls = "") => `<tr class="${cls}"><th>${k}</th>${B.rows.map((r) => `<td class="n">${ku(f(r))}</td>`).join("")}</tr>`;
+ft.innerHTML = `<thead><tr><th>USD miles</th>${B.rows.map((r) => `<th class="n">${r.label}</th>`).join("")}</tr></thead><tbody>` +
+  frow("Cobros", (r) => r.inc) + frow("Obra e imprevistos", (r) => -r.obra) + frow("Proyecto y aprobaciones", (r) => -r.soft) + frow("Gerenciamiento", (r) => -r.ger) + frow("Comercialización e impuestos s/ventas", (r) => -r.comm) + frow("Ganancias", (r) => -r.tax) + frow("Caja del trimestre", (r) => r.cfEx, "tot") + frow("Acumulado sin terreno", (r) => r.cumEx) + "</tbody>";
+$("flowTitle").textContent = `Flujo de fondos 2027–2030: hasta ${musd(-B.peakEq)} de capital en el peor momento`;
+
+// ---------- retornos ----------
+$("retTitle").textContent = `Retornos: TIR ${pct(B.irr)} en dólares`;
+$("retLead").textContent = `Sobre ventas por ${musd(B.salesTot)}, el proyecto paga la obra, la gestión, los impuestos y el terreno (${usd(P.land)}) y deja ${usd(B.profit)} de ganancia neta, un ${pct(B.margin)} de las ventas. Es un margen ajustado para un desarrollo: la mitad de lo que buscaría un desarrollador profesional. La razón para hacerlo igual es que se gana más que vendiendo lotes y que buena parte del ingreso de INTEGRA no depende de esa ganancia.`;
+$("retKpis").innerHTML = [
+  [pct(B.irr), "TIR del proyecto (con terreno)"],
+  [pct(B.irrPre), "TIR antes de Ganancias"],
+  [pct(B.irrInv), "TIR del dinero de los inversores"],
+  [nf(2).format(B.moicInv) + "×", "múltiplo del capital invertido"],
+  [usd(B.npv), `VAN al ${pct(P.rate, 0)}`],
+  [pct(B.margin), "ganancia neta sobre ventas"],
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+const scen = [
+  ["Base recomendado", "Precios de mercado, obra económica, Lote 100 en bloque", (p) => p],
+  ["Lote 100 loteado", "13 lotes a USD 70/m² con vado, calle, redes y club", (p) => { p.l100 = "loteo"; }],
+  ["Pesimista", "Obra +12 %, precios −8 %, ventas 2 trimestres más tarde", (p) => { p.costF *= 1.12; p.loc.usd *= 0.92; p.dup.usd *= 0.92; p.bloque.usd *= 0.92; p.delay = 2; }],
+  ["Optimista", "Dúplex a USD 1.450/m², locales a 1.400, obra −5 %", (p) => { p.dup.usd = 1450; p.loc.usd = 1400; p.costF *= 0.95; }],
+  ["4 locales en renta", "Los socios retienen 4 locales; renta USD 7/m²/mes, valuados al 8 %", (p) => { p.keep = 4; }],
+  ["Terreno comprado", "Los inversores pagan el terreno al contado en 2027 T1", (p) => { p.landCash = true; }],
+  ["Precios del anteproyecto", "Locales 1.150, dúplex 1.250, obra sin optimizar, Lote 100 loteado", (p) => { p.loc.usd = 1150; p.dup.usd = 1250; p.lot.usd = 65; p.l100 = "loteo"; p.obras[1].usd = 480; p.obras[2].usd = 480; p.obras[3].usd = 780; p.obras[4].usd = 780; p.obras[0].gl = 510000; p.obras[6].gl = 384000; p.comm = 0.04; }],
+];
+$("scenTable").tBodies[0].innerHTML = scen.map(([n, d, f]) => { const p = M.clone(M.BASE); f(p); const r = M.run(p); return `<tr class="${r.profit < 0 ? "neg" : ""}"><td><b>${n}</b></td><td>${d}</td><td class="n">${usd(r.profit)}</td><td class="n">${pct(r.irr)}</td><td class="n">${pct(r.irrInv)}</td><td class="n">${usd(-r.peakEq)}</td></tr>`; }).join("");
+
+// ---------- socios ----------
+const party = (t, rows) => `<div class="party"><h3>${t}</h3>${rows.map(([k, v, hi]) => `<div class="row ${hi ? "hi" : ""}"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
+$("parties").innerHTML =
+  party("Daniel · dueño del terreno", [["Esquema 40 lotes: ventas brutas", usd(O.sales)], ["Lo que parece quedarle (sin los USD 4.000 de INTEGRA)", usd(O.danielGross)], ["Lo que queda de verdad después de infraestructura, gestión e impuestos", usd(O.net)], ["Paseo El Sauce: valor del terreno", usd(P.land)], ["Paseo El Sauce: participación en la ganancia", usd(B.danTot - P.land)], ["Paseo El Sauce: total", usd(B.danTot), true]]) +
+  party("AZ INTEGRA", [["Esquema 40 lotes: USD 4.000 por lote", usd(O.integraOffer)], ["Paseo El Sauce: gerenciamiento 8 %", usd(B.azFee)], ["Paseo El Sauce: participación 20 %", usd(B.azPromote)], ["Paseo El Sauce: total del fideicomiso", usd(B.azTot), true], ["Más instalaciones FERMAG y recurrentes", "ver abajo"]]) +
+  party("Inversores", [["Capital máximo aportado", usd(-B.peakEq)], ["Total recibido", usd(B.inv.filter((x) => x > 0).reduce((a, x) => a + x, 0))], ["Ganancia", usd(B.inv.reduce((a, x) => a + x, 0))], ["Múltiplo", nf(2).format(B.moicInv) + "×"], ["TIR en dólares", pct(B.irrInv), true]]);
+
+// ---------- riesgo ----------
+const MC = M.monteCarlo(3000);
+$("riskTitle").textContent = `Riesgo: ${pct(MC.pLoss, 0)} de probabilidad de perder plata`;
+$("riskKpis").innerHTML = [
+  [usd(MC.mean), "ganancia neta esperada"],
+  [usd(MC.var5), "VaR 95 %: peor 5 % de los casos"],
+  [pct(MC.pLoss, 0), "probabilidad de ganancia negativa"],
+  [pct(MC.irrP50), "TIR mediana"],
+  [usd(-MC.peakP95), "capital máximo en el peor 5 %"],
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+$("riskNote").innerHTML = `La ganancia esperada (${usd(MC.mean)}) queda por debajo del caso base (${usd(B.profit)}) porque los rangos castigan más el sobrecosto que el ahorro. Lo que más pesa es el <b>costo de obra</b> y el <b>precio de los dúplex</b>: por eso conviene cerrar precio de obra con dos cotizaciones firmes antes de la Puerta 2 y no bajar la lista de dúplex por debajo de USD 1.300/m².`;
+function drawHist() {
+  const s = $("histFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const d = MC.profit, lo = d[0], hi = d[d.length - 1], nb = W < 520 ? 18 : 30, bw = (hi - lo) / nb, bins = new Array(nb).fill(0);
+  d.forEach((v) => bins[Math.min(nb - 1, Math.floor((v - lo) / bw))]++);
+  const pad = { l: 12, r: 12, t: 14, b: 40 }, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, bmax = Math.max(...bins), cw = iw / nb;
+  const X = (v) => pad.l + ((v - lo) / (hi - lo)) * iw;
+  let g = bins.map((c, i) => { const v0 = lo + i * bw, h = (c / bmax) * ih; return `<rect x="${pad.l + i * cw + 1}" y="${pad.t + ih - h}" width="${cw - 2}" height="${h}" rx="2" fill="${v0 + bw <= 0 ? "var(--terra)" : "var(--bar)"}" data-t="${usd(v0)} a ${usd(v0 + bw)}: ${c} casos"/>`; }).join("");
+  [[0, "0"], [B.profit, "base"], [MC.var5, "VaR 95 %"]].forEach(([v, t]) => { if (v < lo || v > hi) return; g += `<line x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${pad.t + ih}" stroke="var(--ink)" stroke-dasharray="${t === "0" ? "0" : "4 3"}"/><text x="${X(v) + 4}" y="${pad.t + 12}" font-size="12" fill="var(--ink)">${t}</text>`; });
+  g += `<text x="${pad.l}" y="${H - 12}" font-size="12" fill="var(--mute)">${musd(lo)}</text><text x="${W - pad.r}" y="${H - 12}" font-size="12" fill="var(--mute)" text-anchor="end">${musd(hi)}</text>`;
+  s.innerHTML = g;
+  const tip = $("histTip");
+  s.querySelectorAll("rect[data-t]").forEach((el) => { el.addEventListener("pointerenter", () => { tip.textContent = el.dataset.t; tip.style.display = "block"; tip.style.left = Math.min(W - 200, +el.getAttribute("x")) + "px"; tip.style.top = "6px"; }); el.addEventListener("pointerleave", () => (tip.style.display = "none")); });
+}
+const roHist = new ResizeObserver(drawHist); roHist.observe($("histFig"));
+const TOR = M.tornado().filter((t) => Math.abs(t.lo) + Math.abs(t.hi) > 1);
+function drawTorn() {
+  const s = $("tornFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const lw = W < 520 ? 120 : 210, pad = { l: lw, r: 70, t: 10, b: 30 }, iw = W - pad.l - pad.r, rh = (H - pad.t - pad.b) / TOR.length;
+  const m = Math.max(...TOR.map((t) => Math.max(Math.abs(t.lo), Math.abs(t.hi)))), X = (v) => pad.l + iw / 2 + (v / m) * (iw / 2);
+  let g = `<line x1="${X(0)}" x2="${X(0)}" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink)"/>`;
+  TOR.forEach((t, i) => { const yy = pad.t + i * rh + rh * 0.2, h = rh * 0.6;
+    [t.lo, t.hi].forEach((v, j) => { const x0 = Math.min(X(0), X(v)), w = Math.abs(X(v) - X(0)); g += `<rect x="${x0}" y="${yy}" width="${Math.max(1, w)}" height="${h}" rx="2" fill="${v < 0 ? "var(--terra)" : "var(--limef)"}"/>`; });
+    g += `<text x="${pad.l - 8}" y="${yy + h / 2 + 4}" font-size="13" text-anchor="end" fill="var(--ink)">${t.k}</text>`;
+    const ext = Math.max(Math.abs(t.lo), Math.abs(t.hi)); g += `<text x="${W - 4}" y="${yy + h / 2 + 4}" font-size="12" text-anchor="end" fill="var(--mute)">±${ku(ext)}</text>`; });
+  g += `<text x="${X(0)}" y="${H - 10}" font-size="12" text-anchor="middle" fill="var(--mute)">VAN base ${usd(B.npv)}</text>`;
+  s.innerHTML = g;
+}
+const roTorn = new ResizeObserver(drawTorn); roTorn.observe($("tornFig"));
+
+// ---------- simulador ----------
+const DEF = { cap: 0, loc: 1300, dup: 1350, dupc: 740, delay: 0, land: 500000, keep: 0, lot: 18, rate: 12 };
+let mode = "bloque";
+const ids = Object.keys(DEF);
+const fmt = { cap: (v) => (v > 0 ? "+" : "") + v + " %", loc: (v) => "USD " + nf(0).format(v), dup: (v) => "USD " + nf(0).format(v), dupc: (v) => "USD " + nf(0).format(v), delay: (v) => v, land: (v) => usd(v), keep: (v) => v, lot: (v) => "USD " + v, rate: (v) => nf(1).format(v) + " %" };
+function sim() {
+  const v = {}; ids.forEach((k) => { v[k] = +$("v_" + k).value; $("o_" + k).textContent = fmt[k](v[k]); });
+  const p = M.clone(M.BASE);
+  p.costF = 1 + v.cap / 100; p.loc.usd = v.loc; p.dup.usd = v.dup; p.obras[3].usd = v.dupc; p.obras[4].usd = v.dupc; p.delay = v.delay; p.land = v.land; p.keep = v.keep; p.bloque.usd = v.lot; p.rate = v.rate / 100; p.l100 = mode;
+  const r = M.run(p);
+  $("s_profit").textContent = usd(r.profit);
+  $("s_dl").innerHTML = [["TIR del proyecto", pct(r.irr)], ["TIR de los inversores", pct(r.irrInv)], ["VAN", usd(r.npv)], ["Ventas", usd(r.salesTot)], ["Ganancia sobre ventas", pct(r.margin)], ["Capital máximo", usd(-r.peakEq)], ["Total para Daniel", usd(r.danTot)], ["Total para AZ INTEGRA", usd(r.azTot)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+}
+ids.forEach((k) => $("v_" + k).addEventListener("input", sim));
+$("m_bl").onclick = () => { mode = "bloque"; $("m_bl").classList.add("on"); $("m_lo").classList.remove("on"); $("v_lot").disabled = false; sim(); };
+$("m_lo").onclick = () => { mode = "loteo"; $("m_lo").classList.add("on"); $("m_bl").classList.remove("on"); $("v_lot").disabled = true; sim(); };
+$("reset").onclick = () => { ids.forEach((k) => ($("v_" + k).value = DEF[k])); $("m_bl").click(); };
+sim();
+
+// ---------- estructura: uso de fondos ----------
+const uses = [["Obra de locales, dúplex e infraestructura", C.obra + C.entC + C.cont], ["Gerenciamiento AZ INTEGRA", C.ger], ["Proyecto, estudios y aprobaciones", C.soft], ["Comercialización e impuestos sobre ventas", B.rows.reduce((a, r) => a + r.comm, 0)]];
+const umax = Math.max(...uses.map((u) => u[1]));
+$("useBars").innerHTML = uses.map(([k, v]) => `<div class="bar"><span>${k}</span><span>${musd(v)}</span><i><b style="width:${(v / umax) * 100}%"></b></i></div>`).join("");
+
+// ---------- recurrentes ----------
+const rec = [
+  ["Planta solar en techos de naves", "≈ 140 kWp a USD 850/kWp; 1.550 kWh/kWp/año vendidos a USD 0,10/kWh a locatarios y consorcio", 119000, 140 * 1550 * 0.1 - 2500],
+  ["Monitoreo y seguridad FERMAG", "CCTV, control de acceso y alarmas: 44 unidades a USD 25/mes, margen 60 %", 0, 44 * 25 * 12 * 0.6],
+  ["Administración del conjunto", "Honorarios del 10 % sobre expensas del paseo y del condominio (≈ USD 40.000/año)", 0, 4000],
+  ["Plaza y tótem digital", "Canon de food trucks y ferias, más publicidad en el tótem sobre Roma", 18000, 12000],
+  ["Instalaciones de obra FERMAG", "Eléctrica, alumbrado, datos, CCTV y solar: ≈ 12 % de la obra, margen 18 % (una sola vez)", 0, null],
+];
+const instM = (C.obra + C.entC) * 0.12 * 0.18;
+$("recTable").tBodies[0].innerHTML = rec.map(([n, s, inv, y]) => `<tr><td><b>${n}</b></td><td>${s}</td><td class="n">${inv ? usd(inv) : "—"}</td><td class="n">${y === null ? usd(instM) + " (una vez)" : usd(y)}</td></tr>`).join("") +
+  `<tr class="tot"><td>Recurrente por año</td><td></td><td class="n">${usd(137000)}</td><td class="n">${usd(rec.filter((r) => r[3] !== null).reduce((a, r) => a + r[3], 0))}</td></tr>`;
+}
+</script>
+</body>
+</html>

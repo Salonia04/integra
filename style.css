@@ -1,10 +1,22 @@
 *{box-sizing:border-box}
-html,body{height:100%;margin:0}
+html,body{min-height:100%;margin:0}
 body{
-  display:grid;place-items:center;text-align:center;padding:24px;
+  display:grid;place-items:center;text-align:center;padding:24px;min-height:100vh;
   background:#0f2547;color:#fff;
-  font:18px/1.6 "Source Sans 3",system-ui,sans-serif;
+  font:18px/1.5 "Source Sans 3",system-ui,sans-serif;
 }
-h1{margin:0;font-weight:700;font-size:clamp(44px,9vw,76px);letter-spacing:.02em;line-height:1.05}
-.bar{display:block;width:64px;height:4px;border-radius:2px;background:#9bd234;margin:22px auto}
-p{margin:0;color:#c9d4e6}
+.eyebrow{margin:0 0 10px;font-size:14px;font-weight:600;letter-spacing:.3em;text-transform:uppercase;color:#9bd234}
+h1{margin:0;font-weight:700;font-size:clamp(40px,8vw,64px);letter-spacing:.02em;line-height:1.05}
+.bar{display:block;width:64px;height:4px;border-radius:2px;background:#9bd234;margin:22px auto 32px}
+.botones{display:flex;gap:16px;flex-wrap:wrap;justify-content:center}
+.btn{
+  display:flex;flex-direction:column;gap:6px;width:min(300px,100%);
+  padding:22px 24px;border-radius:14px;text-decoration:none;color:#fff;
+  background:#16315b;border:1px solid #2b4a7e;
+  transition:transform .15s,border-color .15s,background .15s;
+}
+.btn strong{font-size:22px}
+.btn small{font-size:15px;color:#c9d4e6}
+.btn:hover,.btn:focus-visible{transform:translateY(-3px);border-color:#9bd234;background:#1a3a6c;outline:none}
+.volver{display:inline-block;margin-top:34px;color:#c9d4e6;text-decoration:none;font-size:16px}
+.volver:hover,.volver:focus-visible{color:#9bd234;outline:none}
