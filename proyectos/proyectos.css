@@ -18,5 +18,8 @@ h1{margin:0;font-weight:700;font-size:clamp(40px,8vw,64px);letter-spacing:.02em;
 .btn strong{font-size:22px}
 .btn small{font-size:15px;color:#c9d4e6}
 .btn:hover,.btn:focus-visible{transform:translateY(-3px);border-color:#9bd234;background:#1a3a6c;outline:none}
-.volver{display:inline-block;margin-top:34px;color:#c9d4e6;text-decoration:none;font-size:16px}
-.volver:hover,.volver:focus-visible{color:#9bd234;outline:none}
+
+/* Botón volver (vidrio difuminado, arriba a la derecha) */
+.volver-btn{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:2147483000;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(20,52,104,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(8,20,45,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,background .15s}
+.volver-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.volver-btn:hover,.volver-btn:focus-visible{background:rgba(34,82,150,.68);transform:translateY(-1px);outline:none}

@@ -28,8 +28,18 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,t
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="volver-css">
+.volver-btn{position:fixed;top:max(14px,env(safe-area-inset-top));right:max(14px,env(safe-area-inset-right));z-index:2147483000;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(20,52,104,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(8,20,45,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,background .15s;text-decoration:none}
+.volver-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.volver-btn:hover,.volver-btn:focus-visible{background:rgba(34,82,150,.68);transform:translateY(-1px);outline:none}
+/* deja lugar al botón para que no tape menús ni logos */
+.nav .wrap,nav.toc .scroll{padding-right:72px!important}
+.hero .top{padding-right:60px}
+</style>
 </head>
 <body>
+<a class="volver-btn" href="../" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+
 
 <style>
 .nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
