@@ -1,11 +1,14 @@
 # Integra — sitio (azintegra.com.ar)
 
-    index.html              -> azintegra.com.ar/               ("Integra · Dominio registrado")
-    style.css               -> estilos de esa página
-    les-versants/index.html -> azintegra.com.ar/les-versants/  (la página completa)
-    les-versants/app.js     -> maqueta 3D (Three.js ya incluido)
-    les-versants/img/       -> renders
-    _headers                -> pide a Google no indexar /les-versants (Netlify / Cloudflare Pages)
+    index.html                          -> azintegra.com.ar/                          ("Integra")
+    style.css
+    siquiman/index.html                 -> azintegra.com.ar/siquiman/                 (menú con 2 botones)
+    siquiman/menu.css
+    siquiman/proyecto/                  -> azintegra.com.ar/siquiman/proyecto/        (maqueta 3D Les Versants)
+        index.html, app.js, img/
+    siquiman/plan-de-negocio/           -> azintegra.com.ar/siquiman/plan-de-negocio/ (plan para inversores)
+        index.html, model.js, img/
+    _headers                            -> pide a Google no indexar /siquiman
 
-Sitio estático: no hay que instalar ni compilar nada.
+Sitio estático: no hay que compilar nada.
 Probar en tu PC:  python3 -m http.server 8000   y abrir http://localhost:8000
