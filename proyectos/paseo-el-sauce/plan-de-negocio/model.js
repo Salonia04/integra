@@ -1,208 +1,156 @@
-// Modelo financiero — Paseo El Sauce, Calle Roma (Villa Carlos Paz). USD constantes, sin IVA.
-// Período trimestral: q0 = 2027 T1 … q15 = 2030 T4.
+// Modelo del loteo Calle Roma, Opción 3 por etapas (Manzana B primero, Manzana A después) — USD sin IVA, trimestres desde 2027 T1.
+// Las cantidades y precios unitarios replican la planilla "Presupuesto_Infraestructura_Loteo_Calle_Roma.xlsx".
 (function (root) {
   const Q = 16;
   const qLabel = (q) => `${2027 + Math.floor(q / 4)} T${(q % 4) + 1}`;
+  const LOTS = [{"id":"A1","man":"A","a":450.2},{"id":"A2","man":"A","a":450.0},{"id":"A3","man":"A","a":451.5},{"id":"A4","man":"A","a":451.5},{"id":"A5","man":"A","a":450.0},{"id":"A6","man":"A","a":450.0},{"id":"A7","man":"A","a":451.5},{"id":"A8","man":"A","a":451.5},{"id":"A9","man":"A","a":450.0},{"id":"A10","man":"A","a":626.5},{"id":"A11","man":"A","a":511.2},{"id":"A12","man":"A","a":450.6},{"id":"A13","man":"A","a":451.1},{"id":"A14","man":"A","a":450.1},{"id":"A15","man":"A","a":451.1},{"id":"B1","man":"B","a":712.8},{"id":"B2","man":"B","a":696.3},{"id":"B3","man":"B","a":644.4},{"id":"B4","man":"B","a":592.6},{"id":"B5","man":"B","a":789.7},{"id":"B6","man":"B","a":451.2},{"id":"B7","man":"B","a":450.8},{"id":"B8","man":"B","a":450.8},{"id":"B9","man":"B","a":634.1},{"id":"B10","man":"B","a":450.4},{"id":"B11","man":"B","a":450.8},{"id":"B12","man":"B","a":450.8},{"id":"B13","man":"B","a":490.9},{"id":"B14","man":"B","a":450.4},{"id":"B15","man":"B","a":450.9},{"id":"B16","man":"B","a":534.9}];
   const BASE = {
-    // ---------- Productos (venta) ----------
-    loc: { n: 20, m2: 60.5, usd: 1300, from: 1, to: 7, ant: 0.4, cuotas: 6 },        // preventa desde 2027 T2
-    ent: { take: 0.5, price: 13000, cost: 8000, q: 6 },                                // entrepisos opcionales
-    dup: { n: 24, m2: 92, usd: 1350, from: 4, to: 11, ant: 0.3, deliv: 10 },          // pozo desde 2028 T1, entrega media 2029 T3
-    lot: { n: 13, m2: 6664, usd: 70, from: 7, to: 12, ant: 0.4, cuotas: 4 },          // etapa 2 desde 2028 T4
-    ramp: 0.08,              // lista escalonada: −8 % al abrir la venta, +8 % al cerrar
-    delay: 0,                // trimestres de demora general en ventas
-    stretch: 1,              // factor de estiramiento de la ventana de ventas
-    keep: 0,                 // locales retenidos para renta (no se venden)
-    rentM2: 7, capRate: 0.08,// renta USD/m²/mes y tasa de capitalización para valuar los retenidos
-    // ---------- Obra (costo directo) ----------
-    obras: [
-      { id: "infra1", n: "Infraestructura etapa 1: pavimentos (≈ 4.500 m²), redes, alumbrado, plaza y paisajismo", gl: 450000, q0: 2, q1: 5, et: 1 },
-      { id: "pabAB", n: "Pabellones A y B: 10 locales en nave metálica + galerías", m2: 605, usd: 460, extra: 180 * 220, q0: 2, q1: 4, et: 1 },
-      { id: "pabCD", n: "Pabellones C y D: 10 locales en nave metálica + galerías", m2: 605, usd: 460, extra: 180 * 220, q0: 4, q1: 6, et: 1 },
-      { id: "dup1", n: "Dúplex tanda 1 (12 unidades)", m2: 1104, usd: 740, q0: 4, q1: 9, et: 1 },
-      { id: "dup2", n: "Dúplex tanda 2 (12 unidades)", m2: 1104, usd: 740, q0: 6, q1: 11, et: 1 },
-      { id: "coch", n: "Pérgolas de cocheras y cocheras de la fila 2", gl: 40000, q0: 8, q1: 10, et: 1 },
-      { id: "infra2", n: "Etapa 2: vado de HºAº, calle con rotonda, redes de 13 lotes, club simple y parque lineal", gl: 354000, q0: 5, q1: 8, et: 2 },
-    ],
-    costF: 1,          // factor sobre costo de obra
-    soft: 0.05,        // proyecto, estudios (hidráulico, suelos), aprobaciones, PH
-    feeGer: 0.08,      // gerenciamiento y dirección de obra (AZ INTEGRA)
-    conting: 0.07,     // imprevistos
-    comm: 0.03,        // comercialización (inmobiliaria + marketing), sobre cobros
-    taxSales: 0.04,    // impuestos sobre ventas (IIBB, sellos, débitos y créditos), sobre cobros
-    tax: 0.35,         // Ganancias sobre la utilidad del proyecto
-    land: 500000,      // terreno de Daniel, valor de aporte
-    landCash: false,   // si true, el terreno se compra al contado en q0 con capital de los inversores
-    promote: 0.2,      // participación de AZ INTEGRA en la utilidad, después de devolver capital y terreno
-    rate: 0.12,        // tasa de descuento anual en USD
-    l100: "bloque",          // "loteo" (13 lotes) o "bloque" (venta del Lote 100 como macrolote)
-    bloque: { m2: 9652, usd: 18, q: 8 },
-    // esquema original de Daniel: 40 lotes a USD 24.000; infraestructura estimada por AZ INTEGRA
-    original: { lots: 40, price: 24000, integra: 4000, infraLot: 11000, vado: 55000, from: 2, to: 13 },
+    // Etapa 1 (Manzana B): calles B-Norte y B-Sur desde Calle Roma. Etapa 2 (Manzana A): pasillo 102 + vado + calle A.
+    geo: { bn: 68, bs: 62, pasillo: 45, calleA: 176, traza: 12, calzada: 7, trazaPas: 6, calzadaPas: 5, ripioE: 0.15, vadoLen: 13 },
+    pu: {
+      relev: 3500, proyLoteo: 8000, mojon: 150, proyRedes: 6000, hidraulico: 6000, tasas: 5000,
+      limpieza: 1.5, perfilado: 3, ripio: 30, cuneta: 4, alcant: 1500, nAlcant: 2, vado: 9000,
+      empalme: 1500, nEmpalme: 2, redAgua: 32, valv: 600, nValv: 6, conexAgua: 260, factAgua: 4000,
+      set: 28000, conSET: 1, poste: 550, distPoste: 35, conductor: 12, montaje: 10, acometida: 180, alumbrado: 350, conAlumbrado: 0,
+    },
+    dirTec: 0.06, imprev: 0.1, margenIntegra: 0.12,
+    costF: 1,
+    price: 24000, priceUpTo: 520, priceExtra: 25, priceF: 1,
+    comm: 0.03, taxSales: 0.04,
+    integraFee: 4000,
+    approvalQ: 2,          // trimestres de aprobación antes de vender (venta desde 2027 T3)
+    obraQ0: 2, obraQ1: 3,   // etapa 1 (Manzana B): obra 2027 T3–T4
+    obra2Q0: 4, obra2Q1: 5, // etapa 2 (Manzana A): obra 2028 T1–T2, pagada con las ventas de la Manzana B
+    startA: 6,             // venta de la Manzana A desde 2028 T3
+    pace: 4,               // lotes vendidos por trimestre
+    ant: 0.4, cuotas: 4,   // 40 % de anticipo y 4 cuotas trimestrales
+    delay: 0,
+    rate: 0.12,
+    mode: "A",             // A: Daniel paga la infraestructura y le paga USD 4.000/lote a INTEGRA · B: INTEGRA pone la infraestructura y cobra en lotes
+    daniel40: { lots: 40, price: 24000 },
   };
   const clone = (o) => JSON.parse(JSON.stringify(o));
   const zeros = () => new Array(Q).fill(0);
-  const spread = (arr, amt, q0, q1) => { q0 = Math.max(0, Math.min(Q - 1, q0)); q1 = Math.max(q0, Math.min(Q - 1, q1)); const n = q1 - q0 + 1; for (let q = q0; q <= q1; q++) arr[q] += amt / n; };
+  const spread = (arr, amt, a, b) => { a = Math.max(0, Math.min(Q - 1, a)); b = Math.max(a, Math.min(Q - 1, b)); for (let q = a; q <= b; q++) arr[q] += amt / (b - a + 1); };
 
-  function capex(p) {
-    const lines = p.obras.filter((o) => !(p.l100 === "bloque" && o.et === 2)).map((o) => ({ ...o, cost: (o.gl != null ? o.gl : o.m2 * o.usd + (o.extra || 0)) * p.costF }));
-    const obra = lines.reduce((a, l) => a + l.cost, 0);
-    const entC = Math.round(p.loc.n * p.ent.take) * p.ent.cost * p.costF;
-    const soft = obra * p.soft, ger = obra * p.feeGer, cont = obra * p.conting;
-    return { lines, obra, entC, soft, ger, cont, total: obra + entC + soft + ger + cont };
+  function budget(p) {
+    const g = p.geo, u = p.pu, nB = LOTS.filter((l) => l.man === 'B').length, nA = LOTS.length - nB, n = LOTS.length;
+    const street = (L, tz, cz) => [L * tz * u.limpieza, L * (cz + 2) * u.perfilado, L * cz * g.ripioE * u.ripio, L * 2 * u.cuneta];
+    const postes = (runs) => runs.reduce((a, L) => a + Math.ceil(L / u.distPoste) + 1, 0);
+    const pre = [
+      ["Relevamiento planialtimétrico", u.relev],
+      ["Proyecto de loteo, mensura y subdivisión", u.proyLoteo],
+      ["Amojonamiento de " + n + " lotes", n * u.mojon],
+      ["Proyecto ejecutivo de redes y factibilidades", u.proyRedes],
+      ["Estudio hidráulico y visación APRHI", u.hidraulico],
+      ["Tasas y derechos municipales de loteo", u.tasas],
+      ["Derechos de factibilidad de agua", u.factAgua],
+    ];
+    const L1 = g.bn + g.bs, sB = street(L1, g.traza, g.calzada), p1 = postes([g.bn, g.bs]);
+    const e1 = {
+      calles: [["Calles B-Norte y B-Sur: apertura de traza (" + L1 + " m × 12 m)", sB[0]], ["Perfilado y compactación", sB[1]], ["Enripiado 7 m × 15 cm (" + Math.round(L1 * g.calzada * g.ripioE) + " m³)", sB[2]], ["Cunetas", sB[3]], ["Alcantarillas en Calle Roma (2)", 2 * u.alcant]],
+      agua: [["Empalmes a la red de Calle Roma (2)", 2 * u.empalme], ["Red PEAD Ø 63–75 mm (" + L1 + " ml)", L1 * u.redAgua], ["Válvulas e hidrantes (3)", 3 * u.valv], ["Conexiones con nicho (" + nB + ")", nB * u.conexAgua]],
+      luz: [["Postes de HºAº de 9 m (" + p1 + ")", p1 * u.poste], ["Red BT preensamblada 3×95/50 + montaje (" + L1 + " ml)", L1 * (u.conductor + u.montaje)], ["Acometidas a pilar (" + nB + ")", nB * u.acometida]],
+      vado: [],
+    };
+    const sP = street(g.pasillo, g.trazaPas, g.calzadaPas), sA = street(g.calleA, g.traza, g.calzada), L2 = g.pasillo + g.vadoLen + g.calleA, p2 = postes([g.pasillo + g.vadoLen, g.calleA]);
+    const e2 = {
+      calles: [["Pasillo 102: enripiado de 5 m (" + g.pasillo + " m)", sP.reduce((a, x) => a + x, 0)], ["Calle A: apertura de traza (" + g.calleA + " m × 12 m)", sA[0]], ["Calle A: perfilado y compactación", sA[1]], ["Calle A: enripiado 7 m × 15 cm (" + Math.round(g.calleA * g.calzada * g.ripioE) + " m³)", sA[2]], ["Calle A: cunetas", sA[3]]],
+      vado: [["Vado de HºAº según plano N° 1/1 (13 × 3 m)", u.vado]],
+      agua: [["Empalme a la red de Calle Roma (pasillo)", u.empalme], ["Red PEAD Ø 63–75 mm (" + L2 + " ml, cruza embebida en el vado)", L2 * u.redAgua], ["Válvulas e hidrantes (3)", 3 * u.valv], ["Conexiones con nicho (" + nA + ")", nA * u.conexAgua]],
+      luz: [["Subestación aérea 160 kVA y extensión de MT", u.set * u.conSET], ["Postes de HºAº de 9 m (" + p2 + ")", p2 * u.poste], ["Red BT preensamblada 3×95/50 + montaje (" + L2 + " ml)", L2 * (u.conductor + u.montaje)], ["Acometidas a pilar (" + nA + ")", nA * u.acometida], ["Alumbrado público LED (opcional)", (p1 + p2) * u.alumbrado * u.conAlumbrado]],
+    };
+    const f = p.costF, S = (arr) => arr.reduce((a, x) => a + x[1], 0) * f;
+    const tot = (e) => { const calles = S(e.calles), vado = S(e.vado), agua = S(e.agua), luz = S(e.luz), obra = calles + vado + agua + luz; return { calles, vado, agua, luz, obra, dt: obra * p.dirTec, im: obra * p.imprev, mg: obra * p.margenIntegra, total: obra * (1 + p.dirTec + p.imprev + p.margenIntegra) }; };
+    const sPre = S(pre), E1 = tot(e1), E2 = tot(e2);
+    const obra = E1.obra + E2.obra, dt = E1.dt + E2.dt, im = E1.im + E2.im, mg = E1.mg + E2.mg, total = sPre + E1.total + E2.total;
+    return { groups: { pre, e1, e2 }, E1, E2, sPre, sCal: E1.calles + E2.calles, sVad: E1.vado + E2.vado, sAg: E1.agua + E2.agua, sLuz: E1.luz + E2.luz, obra, dt, im, mg, total, perLot: total / n, f, nA, nB, L1, L2: g.pasillo + g.calleA };
   }
-
-  // unidades vendidas por trimestre en la ventana (repartidas parejo), con demora y estiramiento
-  function salesPlan(n, from, to, p) {
-    const f = from + p.delay, len = Math.max(1, Math.round((to - from + 1) * p.stretch)), t = f + len - 1;
-    const plan = []; let sold = 0;
-    for (let i = 0; i < len; i++) { const target = Math.round(((i + 1) * n) / len); const k = target - sold; sold = target; const q = Math.min(Q - 1, f + i); const idx = len === 1 ? 0.5 : i / (len - 1); plan.push({ q, k, idx }); }
-    return { plan, f, t };
-  }
+  const lotPrice = (p, a) => (p.price + p.priceExtra * Math.max(0, a - p.priceUpTo)) * p.priceF;
 
   function run(pp) {
-    const p = pp ? pp : clone(BASE);
-    const C = capex(p);
-    const inflow = { loc: zeros(), ent: zeros(), dup: zeros(), lot: zeros(), hold: zeros() };
-    const out = { obra: zeros(), soft: zeros(), ger: zeros(), cont: zeros(), comm: zeros(), txs: zeros(), land: zeros(), tax: zeros() };
-    const sales = { loc: 0, ent: 0, dup: 0, lot: 0 };
-    const priceAt = (idx) => 1 - p.ramp + 2 * p.ramp * idx;
-    // locales
-    const nLoc = p.loc.n - p.keep;
-    salesPlan(nLoc, p.loc.from, p.loc.to, p).plan.forEach(({ q, k, idx }) => {
-      const v = k * p.loc.m2 * p.loc.usd * priceAt(idx); sales.loc += v;
-      inflow.loc[q] += v * p.loc.ant; spread(inflow.loc, v * (1 - p.loc.ant), q + 1, q + p.loc.cuotas);
-    });
-    const nEnt = Math.round(nLoc * p.ent.take); sales.ent = nEnt * p.ent.price; inflow.ent[Math.min(Q - 1, p.ent.q + p.delay)] += sales.ent;
-    // dúplex
-    const dDeliv = p.dup.deliv + p.delay;
-    salesPlan(p.dup.n, p.dup.from, p.dup.to, p).plan.forEach(({ q, k, idx }) => {
-      const v = k * p.dup.m2 * p.dup.usd * priceAt(idx); sales.dup += v;
-      inflow.dup[q] += v * p.dup.ant; spread(inflow.dup, v * (1 - p.dup.ant), q + 1, Math.max(dDeliv, q + 1));
-    });
-    // lotes (o venta en bloque del Lote 100)
-    if (p.l100 === "bloque") { const v = p.bloque.m2 * p.bloque.usd; sales.lot = v; inflow.lot[Math.min(Q - 1, p.bloque.q + p.delay)] += v; }
-    else salesPlan(p.lot.n, p.lot.from, p.lot.to, p).plan.forEach(({ q, k, idx }) => {
-      const v = (k / p.lot.n) * p.lot.m2 * p.lot.usd * priceAt(idx); sales.lot += v;
-      inflow.lot[q] += v * p.lot.ant; spread(inflow.lot, v * (1 - p.lot.ant), q + 1, q + p.lot.cuotas);
-    });
-    // locales retenidos: renta desde la entrega y valor al final
-    let holdVal = 0, holdRent = 0;
-    if (p.keep > 0) {
-      const r = p.keep * p.loc.m2 * p.rentM2 * 3; holdRent = r * 4;
-      for (let q = 7 + p.delay; q < Q; q++) inflow.hold[q] += r * 0.9; // 10 % vacancia y gastos
-      holdVal = (holdRent * 0.9) / p.capRate; inflow.hold[Q - 1] += holdVal;
-    }
-    // obra
-    // las obras posteriores a la etapa 1A arrancan solo al cumplirse las puertas de preventa: se corren con la demora
-    const GATED = ["pabCD", "dup1", "dup2", "coch", "infra2"];
-    C.lines.forEach((l) => { const d = GATED.includes(l.id) ? p.delay : 0; spread(out.obra, l.cost, l.q0 + d, l.q1 + d); spread(out.ger, l.cost * p.feeGer, l.q0 + d, l.q1 + d); spread(out.cont, l.cost * p.conting, l.q0 + d, l.q1 + d); });
-    out.obra[Math.min(Q - 1, p.ent.q)] += C.entC * (nLoc / p.loc.n);
-    spread(out.soft, C.soft * 0.6, 0, 1); spread(out.soft, C.soft * 0.4, 2, 8);
-    const coll = inflow.loc.map((_, q) => inflow.loc[q] + inflow.ent[q] + inflow.dup[q] + inflow.lot[q]);
-    coll.forEach((c, q) => { out.comm[q] = c * p.comm; out.txs[q] = c * p.taxSales; });
-    out.land[0] = p.land;
-    // flujos
-    const rows = [];
-    let cum = 0, cumEx = 0;
-    for (let q = 0; q < Q; q++) {
-      const inc = coll[q] + inflow.hold[q];
-      const cost = out.obra[q] + out.soft[q] + out.ger[q] + out.cont[q] + out.comm[q] + out.txs[q];
-      rows.push({ q, label: qLabel(q), inc, coll: coll[q], hold: inflow.hold[q], cost, obra: out.obra[q] + out.cont[q], soft: out.soft[q], ger: out.ger[q], comm: out.comm[q] + out.txs[q], land: out.land[q], tax: 0 });
-    }
-    // Ganancias sobre la utilidad total (terreno como costo), pagado en el último trimestre con caja
-    const totInc = rows.reduce((a, r) => a + r.inc, 0), totCost = rows.reduce((a, r) => a + r.cost, 0);
-    const pretax = totInc - totCost - p.land;
-    const taxAmt = Math.max(0, pretax) * p.tax;
-    // Ganancias: se paga en los trimestres con caja positiva desde 2029 T2, en proporción a esa caja
-    const pos = rows.map((r, q) => (q >= 9 ? Math.max(0, r.inc - r.cost) : 0)); const sp = pos.reduce((a, x) => a + x, 0);
-    rows.forEach((r, q) => { r.tax = sp > 0 ? (taxAmt * pos[q]) / sp : q === Q - 1 ? taxAmt : 0; });
-    rows.forEach((r) => { r.cfEx = r.inc - r.cost - r.tax; r.cf = r.cfEx - r.land; cum += r.cf; cumEx += r.cfEx; r.cum = cum; r.cumEx = cumEx; });
-    const profit = pretax - taxAmt;
-    const salesTot = sales.loc + sales.ent + sales.dup + sales.lot + holdVal;
-    // tasas
+    const p = pp || clone(BASE), Bg = budget(p), n = LOTS.length;
+    // orden de venta: primero frente a Calle Roma, luego Lote 101, luego Lote 100
+    const order = LOTS.filter((l) => l.man === 'B').concat(LOTS.filter((l) => l.man === 'A'));
+    const prices = order.map((l) => lotPrice(p, l.a));
+    const salesTot = prices.reduce((a, x) => a + x, 0);
+    const sold = zeros(), coll = zeros(), saleQ = [];
+    // puerta: la obra de la etapa 2 arranca recién cuando se vendieron 8 lotes de la Manzana B
+    let q = p.approvalQ + p.delay, k = 0, q8 = null, o2 = null, o2end = null, startA = null;
+    order.forEach((l, i) => {
+      if (l.man === 'A' && startA === null) { o2 = Math.max(p.obra2Q0 + p.delay, (q8 === null ? q : q8) + 1); o2end = o2 + (p.obra2Q1 - p.obra2Q0); startA = Math.max(p.startA + p.delay, o2end + 1); }
+      if (l.man === 'A' && q < startA) { q = startA; k = 0; }
+      if (k >= p.pace) { q++; k = 0; } k++;
+      const qq = Math.min(Q - 1, q); saleQ.push(qq); sold[qq] += prices[i];
+      if (l.man === 'B' && i === 7) q8 = qq;
+      coll[qq] += prices[i] * p.ant; spread(coll, prices[i] * (1 - p.ant), qq + 1, qq + p.cuotas); });
+    const lastSale = Math.max(...saleQ);
+    // egresos
+    const infra = zeros(), fee = zeros(), ct = zeros();
+    spread(infra, Bg.sPre * 0.6, 0, 1); spread(infra, Bg.sPre * 0.4, 2, 3);
+    spread(infra, Bg.E1.total, p.obraQ0 + p.delay, p.obraQ1 + p.delay);
+    spread(infra, Bg.E2.total, Math.min(Q - 2, o2), Math.min(Q - 1, o2end));
+    let cnt = zeros(); saleQ.forEach((qq) => cnt[qq]++);
+    cnt.forEach((c, qq) => (fee[qq] = c * p.integraFee));
+    coll.forEach((c, qq) => (ct[qq] = c * (p.comm + p.taxSales)));
+    // ---- opción A: el terreno (Daniel) paga infraestructura y fee ----
+    const rowsA = []; let cum = 0, minc = 0;
+    for (let i = 0; i < Q; i++) { const cf = coll[i] - infra[i] - fee[i] - ct[i]; cum += cf; minc = Math.min(minc, cum); rowsA.push({ q: i, label: qLabel(i), coll: coll[i], infra: infra[i], fee: fee[i], ct: ct[i], cf, cum }); }
+    const danA = cum;
+    const integraA = fee.reduce((a, x) => a + x, 0) + Bg.mg;
+    // ---- opción B: INTEGRA pone la infraestructura y cobra en lotes a precio de lista ----
+    const integraValue = Bg.total + p.integraFee * n; // lo que INTEGRA "cobra"
+    const avgP = salesTot / n;
+    const lotsB = Math.round(integraValue / (avgP * (1 - p.comm - p.taxSales)));
+    // INTEGRA recibe lotes repartidos (uno de cada n/lotsB) y los vende al mismo ritmo
+    const share = lotsB / n;
+    const intCF = zeros(), danCF = zeros(), cashShare = 1 - Bg.mg / Bg.total;
+    for (let i = 0; i < Q; i++) { const net = coll[i] - ct[i]; intCF[i] = net * share - infra[i] * cashShare; danCF[i] = net * (1 - share); }
+    const intB = intCF.reduce((a, x) => a + x, 0), danB = danCF.reduce((a, x) => a + x, 0);
+    let ci = 0, mi = 0; intCF.forEach((x) => { ci += x; mi = Math.min(mi, ci); });
     const qr = Math.pow(1 + p.rate, 0.25) - 1;
-    const npv = rows.reduce((a, r, i) => a + r.cf / Math.pow(1 + qr, i), 0);
-    const irr = annual(irrQ(rows.map((r) => r.cf)));
-    const irrPre = annual(irrQ(rows.map((r, i) => r.cf + (i === Q - 1 ? taxAmt : 0))));
-    // ---- cascada: inversores fondean la caja negativa (ex terreno), Daniel aporta el terreno ----
-    let calls = 0, owedInv = 0, owedLand = p.land, peak = 0, bal = 0;
-    if (p.landCash) { owedLand = 0; }
-    const inv = zeros(), dan = zeros(), az = zeros();
-    // si el terreno se compra al contado, los inversores lo pagan en q0
-    rows.forEach((r, q) => {
-      let c = r.cfEx - (p.landCash ? r.land : 0);
-      if (c < 0) { inv[q] += c; calls += -c; owedInv += -c; bal += c; peak = Math.min(peak, -calls + 0); return; }
-      // repago de capital de inversores
-      const a = Math.min(c, owedInv); inv[q] += a; owedInv -= a; c -= a;
-      const b = Math.min(c, owedLand); dan[q] += b; owedLand -= b; c -= b;
-      if (c > 0) { const K = calls, V = p.landCash ? 0 : p.land; az[q] += c * p.promote; const rest = c * (1 - p.promote); inv[q] += rest * (K / (K + V)); dan[q] += rest * (V / (K + V)); }
-    });
-    // capital máximo: mínimo acumulado de la caja financiada por inversores
-    let cc = 0, minc = 0; rows.forEach((r) => { cc += r.cfEx - (p.landCash ? r.land : 0); minc = Math.min(minc, cc); });
-    const invOut = inv.filter((x) => x < 0).reduce((a, x) => a - x, 0), invIn = inv.filter((x) => x > 0).reduce((a, x) => a + x, 0);
-    const irrInv = annual(irrQ(inv));
-    const danTot = dan.reduce((a, x) => a + x, 0), azPromote = az.reduce((a, x) => a + x, 0);
-    const danFlows = dan.slice(); danFlows[0] -= p.landCash ? 0 : p.land;
-    // pagos al terreno: si se compra, Daniel cobra el contado en q0
-    const danAll = p.landCash ? p.land + danTot : danTot;
+    const npv = (cf) => cf.reduce((a, c, i) => a + c / Math.pow(1 + qr, i), 0);
     return {
-      p, C, rows, sales, salesTot, holdVal, holdRent, totInc, totCost, pretax, taxAmt, profit, npv, irr, irrPre,
-      margin: profit / salesTot, roc: profit / (C.total + p.land), peakEq: minc, calls, inv, dan, az, irrInv, moicInv: invIn / Math.max(1, invOut),
-      danTot: danAll, azFee: C.ger, azPromote, azTot: C.ger + azPromote, nLoc,
+      p, Bg, n, order, o2, o2end, startA, prices, salesTot, avgP, sold, coll, saleQ, lastSale, rowsA, peakA: minc, danA, integraA, npvA: npv(rowsA.map((r) => r.cf)),
+      lotsB, share, intCF, danCF, intB, danB, peakB: mi, irrIntB: annual(irrQ(intCF)), npvIntB: npv(intCF),
+      danPerLot: danA / n,
     };
   }
-
   function irrQ(cf) {
     const f = (r) => cf.reduce((a, c, i) => a + c / Math.pow(1 + r, i), 0);
     if (!cf.some((c) => c < 0) || !cf.some((c) => c > 0)) return NaN;
-    // raíz más cercana a 0 (evita raíces espurias cuando hay más de un cambio de signo)
     const bis = (lo, hi) => { for (let i = 0; i < 80; i++) { const m = (lo + hi) / 2; if (f(lo) * f(m) <= 0) hi = m; else lo = m; } return (lo + hi) / 2; };
     const f0 = f(0);
-    for (let k = 1; k <= 150; k++) { const up = k * 0.005, dn = -k * 0.003; if (f0 * f(up) <= 0) return bis(up - 0.005, up); if (f0 * f(dn) <= 0) return bis(dn, dn + 0.003); }
+    for (let k = 1; k <= 300; k++) { const up = k * 0.005, dn = -k * 0.003; if (f0 * f(up) <= 0) return bis(up - 0.005, up); if (dn > -0.9 && f0 * f(dn) <= 0) return bis(dn, dn + 0.003); }
     return NaN;
   }
   const annual = (r) => (isNaN(r) ? NaN : Math.pow(1 + r, 4) - 1);
-
-  // ---------- Monte Carlo ----------
   function rng(seed) { let s = seed >>> 0; return () => { s = (s + 0x6d2b79f5) >>> 0; let t = s; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function tri(u, a, m, b) { const F = (m - a) / (b - a); return u < F ? a + Math.sqrt(u * (b - a) * (m - a)) : b - Math.sqrt((1 - u) * (b - a) * (b - m)); }
   function monteCarlo(N = 3000, base = BASE) {
-    const R = rng(20261207), res = [];
+    const R = rng(20261209), res = [];
     for (let i = 0; i < N; i++) {
       const p = clone(base);
-      p.costF *= 1 + tri(R(), -0.08, 0.02, 0.25);
-      p.loc.usd *= 1 + tri(R(), -0.2, 0, 0.12);
-      p.dup.usd *= 1 + tri(R(), -0.15, 0, 0.1);
-      p.lot.usd *= 1 + tri(R(), -0.25, 0, 0.2);
-      const u = R(); p.delay += u < 0.55 ? 0 : u < 0.85 ? 1 : u < 0.97 ? 2 : 3;
-      p.stretch *= 1 + tri(R(), -0.1, 0.05, 0.5);
-      const r = run(p); res.push({ irr: r.irr, profit: r.profit, npv: r.npv, peak: r.peakEq, margin: r.margin });
+      p.costF *= 1 + tri(R(), -0.1, 0.05, 0.35);
+      p.priceF *= 1 + tri(R(), -0.2, 0, 0.1);
+      p.pace = Math.max(1, Math.round(tri(R(), 1.5, 3.5, 6)));
+      const u = R(); p.delay += u < 0.4 ? 0 : u < 0.75 ? 1 : u < 0.93 ? 2 : 3;
+      const r = run(p); res.push({ dan: r.danA, perLot: r.danPerLot, irrB: r.irrIntB, intB: r.intB, peak: r.peakA, last: r.lastSale });
     }
-    const pick = (k) => res.map((r) => r[k]).filter((x) => !isNaN(x)).sort((a, b) => a - b);
-    const q = (arr, x) => arr[Math.min(arr.length - 1, Math.max(0, Math.floor(x * arr.length)))];
-    const irr = pick("irr"), pr = pick("profit"), npv = pick("npv"), pk = pick("peak");
-    return { N, irr, profit: pr, q, pLoss: pr.filter((x) => x < 0).length / pr.length, pNpvNeg: npv.filter((x) => x < 0).length / npv.length, mean: pr.reduce((a, x) => a + x, 0) / pr.length, var5: q(pr, 0.05), irrP10: q(irr, 0.1), irrP50: q(irr, 0.5), irrP90: q(irr, 0.9), peakP95: q(pk, 0.05) };
+    const sorted = (k) => res.map((r) => r[k]).filter((x) => !isNaN(x)).sort((a, b) => a - b);
+    const q = (a, x) => a[Math.min(a.length - 1, Math.max(0, Math.floor(x * a.length)))];
+    const dan = sorted("dan"), irr = sorted("irrB"), intB = sorted("intB"), last = sorted("last"), peak = sorted("peak");
+    return { N, dan, q, danMean: dan.reduce((a, x) => a + x, 0) / dan.length, danP5: q(dan, 0.05), danP50: q(dan, 0.5), danP95: q(dan, 0.95), irrP10: q(irr, 0.1), irrP50: q(irr, 0.5), irrP90: q(irr, 0.9), intBLoss: intB.filter((x) => x < 0).length / intB.length, lastP50: q(last, 0.5), lastP90: q(last, 0.9), peakP5: q(peak, 0.05) };
   }
-
   function tornado(base = BASE) {
-    const b = run(clone(base)).npv;
+    const b = run(clone(base)).danA;
     const vars = [
-      ["Precio de los dúplex", (p, s) => (p.dup.usd *= 1 + s)],
-      ["Costo de obra", (p, s) => (p.costF *= 1 + s)],
-      ["Precio de los locales", (p, s) => (p.loc.usd *= 1 + s)],
-      ["Valor del terreno", (p, s) => (p.land *= 1 + s)],
-      ["Precio de los lotes", (p, s) => (p.lot.usd *= 1 + s)],
-      ["Velocidad de venta (±1 trimestre)", (p, s) => (p.delay += s > 0 ? -0 : 1, p.stretch *= s > 0 ? 0.85 : 1.15)],
+      ["Precio de los lotes", (p, s) => (p.priceF *= 1 + s)],
+      ["Costo de infraestructura", (p, s) => (p.costF *= 1 + s)],
+      ["Pago a INTEGRA por lote", (p, s) => (p.integraFee *= 1 + s)],
+      ["Comercialización e impuestos", (p, s) => { p.comm *= 1 + s; p.taxSales *= 1 + s; }],
     ];
-    return vars.map(([k, f]) => { const lo = clone(base), hi = clone(base); f(lo, -0.1); f(hi, 0.1); return { k, lo: run(lo).npv - b, hi: run(hi).npv - b }; }).sort((a, z) => Math.max(Math.abs(z.lo), Math.abs(z.hi)) - Math.max(Math.abs(a.lo), Math.abs(a.hi)));
+    return vars.map(([k, f]) => { const lo = clone(base), hi = clone(base); f(lo, -0.1); f(hi, 0.1); return { k, lo: run(lo).danA - b, hi: run(hi).danA - b }; }).sort((a, z) => Math.max(Math.abs(z.lo), Math.abs(z.hi)) - Math.max(Math.abs(a.lo), Math.abs(a.hi)));
   }
-
-  function original(p = BASE) {
-    const o = p.original, sales = o.lots * o.price;
-    const infra = (o.lots * o.infraLot + o.vado) * p.costF, over = infra * (p.soft + p.feeGer + p.conting), ct = sales * (p.comm + p.taxSales);
-    const net = sales - infra - over - ct;
-    return { sales, infra, over, ct, net, integraOffer: o.lots * o.integra, danielGross: sales - o.lots * o.integra };
-  }
-  root.PSModel = { original, BASE, clone, run, capex, monteCarlo, tornado, qLabel, Q };
+  root.LTModel = { BASE, LOTS, clone, budget, run, monteCarlo, tornado, lotPrice, qLabel, Q };
 })(typeof window !== "undefined" ? window : globalThis);
