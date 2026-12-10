@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Loteo Calle Roma · Plan de negocio (Opción 3)</title>
+<meta name="claude:search" content="Plan de negocio de un loteo de 31 lotes en dos manzanas y dos etapas, con calles de ripio, agua y energía. Muestra el puente desde la expectativa inicial al neto real, presupuesto de infraestructura, flujo trimestral, dos formas de repartir entre el dueño del terreno y el desarrollador, riesgo con Monte Carlo y un simulador. Memorándum en azul marino y verde lima; business plan, subdivisión.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: desarrollista que rinde cuentas a sus socios: sobrio, directo, cada cifra con su supuesto, sin esconder lo flojo.
+   IDEA: el cuaderno de números del loteo, gemelo de los memorándums INTEGRA: portada con la maqueta, luego las cuentas.
+   PICTURE: la vista aérea del loteo; después, el puente de "40 lotes a USD 24.000" a lo que de verdad queda.
+   COLOUR and TYPE: azul marino y verde lima de AZ INTEGRA; terracota solo para riesgo y egresos. Lexend + Source Sans 3.
+   LAYOUT: bandas a todo ancho, contenido a 1240px, índice desplazable arriba, tablas con números a la derecha. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--alt:light-dark(#f2f5ee,#121d31);--ink:light-dark(#16243d,#e8edf5);--mute:light-dark(#56627a,#9eabc2);--navy:#16243d;--lime:light-dark(#5f7a08,#b5d42c);--limef:#a6c61a;--terra:light-dark(#b8472f,#e0765c);--line:light-dark(#dfe4ea,#26344d);--card:light-dark(#ffffff,#101a2c);--bar:light-dark(#16243d,#8fa6c9)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:72ch}.mute{color:var(--mute)}.small{font-size:14px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.alt{background:var(--alt)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}td.n,th.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:700;border-top:2px solid var(--ink)}tr.neg td{color:var(--terra)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="volver-css">
+.volver-btn{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:2147483000;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(20,52,104,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(8,20,45,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,background .15s;text-decoration:none}
+.volver-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.volver-btn:hover,.volver-btn:focus-visible{background:rgba(34,82,150,.68);transform:translateY(-1px);outline:none}
+/* deja lugar al botón para que no tape menús ni logos */
+.nav .wrap,nav.toc .scroll{padding-left:max(5vw,72px)!important}
+.hero .top{padding-left:0}
+</style>
+</head>
+<body>
+<a class="volver-btn" href="../" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px)}
+.nav img{height:30px;flex:none;background:#fff;border-radius:4px;padding:3px 6px}
+.nav .scroll{display:flex;gap:4px;white-space:nowrap;scrollbar-width:none}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px;border-radius:6px;flex:none}.nav a:hover,.nav a:focus-visible{background:var(--alt);outline:none}
+@media(max-width:899px){.nav{position:relative}}
+</style>
+<nav class="nav"><div class="wrap"><img src="img/logo.png" alt="AZ INTEGRA"><div class="scroll">
+<a href="#puente">De 40 lotes a la realidad</a><a href="#ventas">Ventas</a><a href="#capex">Infraestructura</a><a href="#flujo">Flujo</a><a href="#opciones">Dos formas de hacerlo</a><a href="#riesgo">Riesgo</a><a href="#simulador">Simulador</a><a href="#ruta">Hoja de ruta</a><a href="#supuestos">Supuestos</a>
+</div></div></nav>
+<style>
+.hero{position:relative;min-height:min(88vh,780px);display:grid;align-items:end;color:#fff;background:#0c1424}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,36,.1) 0%,rgba(12,20,36,.35) 45%,rgba(12,20,36,.94) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(36px,5.6vw,66px);max-width:18ch;font-weight:700;margin-bottom:.25em}
+.hero .lead{font-size:clamp(17px,1.6vw,21px);max-width:64ch;color:#dfe7f2}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;margin-top:26px}
+.kpis div{background:rgba(12,20,36,.74);padding:14px 16px}.kpis b{display:block;font:600 clamp(22px,2.4vw,32px)/1.1 Lexend,sans-serif;color:#c9e34a;white-space:nowrap}.kpis span{font-size:14px;color:#cfd8e6}
+.verdict{background:var(--navy);color:#eef2f8}.verdict .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.6fr);gap:clamp(20px,4vw,56px);align-items:start}
+.verdict h2{color:#fff;font-size:clamp(24px,2.8vw,34px)}.verdict p{color:#d0d8e6}.verdict b{color:#c9e34a}
+@media(max-width:800px){.verdict .wrap{grid-template-columns:1fr}}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,44px)}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.bar i{grid-column:1/-1;height:12px;display:block}.bar i b{display:block;height:100%;background:var(--bar);border-radius:0 3px 3px 0}.bar i b.l{background:var(--limef)}.bar span:last-of-type{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px}
+details summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.tip{position:absolute;pointer-events:none;background:var(--card);border:1px solid var(--line);border-radius:6px;padding:6px 9px;font-size:13px;box-shadow:0 4px 14px rgba(0,0,0,.12);display:none;z-index:2;white-space:nowrap}
+.ret{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:14px;margin:22px 0}
+.ret div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.ret b{display:block;font:600 26px/1.1 Lexend,sans-serif;white-space:nowrap}.ret span{font-size:14px;color:var(--mute)}
+.parties{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.party{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.party h3{font-size:19px}.party p{font-size:15px}
+.party .row{display:flex;justify-content:space-between;gap:12px;padding:6px 0;border-bottom:1px solid var(--line);font-size:15px}.party .row b{font-variant-numeric:tabular-nums;white-space:nowrap}.party .row.hi b{color:var(--lime)}
+.sim{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}@media(max-width:900px){.sim{grid-template-columns:1fr}}
+.ctl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px 22px}
+.ctl label{display:grid;grid-template-columns:1fr auto;gap:4px 10px;font-size:15px;font-weight:600}.ctl output{font-variant-numeric:tabular-nums;color:var(--lime);font-weight:700}.ctl input[type=range]{grid-column:1/-1;width:100%;accent-color:#86a312;min-height:32px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.btn:focus-visible{outline:3px solid var(--limef);outline-offset:2px}.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+:root[data-theme=dark] .btn.on{background:#c9e34a;color:#16243d;border-color:#c9e34a}
+.simout{background:var(--navy);color:#fff;border-radius:12px;padding:22px;position:sticky;top:80px}.simout .big{color:#c9e34a;font:700 clamp(32px,4vw,46px)/1 Lexend,sans-serif;white-space:nowrap}.simout dl{display:grid;grid-template-columns:1fr auto;gap:8px 14px;margin:18px 0 0;font-size:15px}.simout dt{color:#cfd8e6}.simout dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;font-weight:600;white-space:nowrap}
+@media(max-width:900px){.simout{position:static}}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:14px;margin-top:16px}.tl div{border-top:3px solid var(--navy);padding-top:10px}.tl b{font-family:Lexend,sans-serif}.tl p{font-size:15px;margin:4px 0 0}
+:root[data-theme=dark] .tl div{border-top-color:#8fa6c9}
+.sup{columns:2 420px;column-gap:44px}.sup p{break-inside:avoid;max-width:none}
+.warn{border-left:4px solid var(--terra);background:var(--card);padding:14px 18px;border-radius:0 8px 8px 0}
+</style>
+<header class="hero">
+<img src="img/Op3_06_Aerea_atardecer_con_casas.jpg" alt="Vista aérea del loteo al atardecer con casas de ejemplo">
+<div class="wrap">
+<p style="color:#c9e34a;font-weight:600;margin-bottom:.4em">Plan de negocio · Opción 3 por etapas · Calle Roma, Villa Carlos Paz · diciembre 2026</p>
+<h1>Loteo Calle Roma</h1>
+<p class="lead">31 lotes sobre el terreno de Daniel, en dos manzanas: primero la Manzana B, que entra directo desde Calle Roma, y después la Manzana A, cruzando el vado. Cuánto entra, cuánto cuesta, cuándo se cobra y cómo se reparte entre Daniel y AZ INTEGRA.</p>
+<div class="kpis" id="heroKpis"></div>
+</div>
+</header>
+<section class="band verdict"><div class="wrap"><h2>La conclusión en pocas líneas</h2><div id="verdict"></div></div></section>
+
+<section class="band" id="puente"><div class="wrap">
+<h2>De "40 lotes a USD 24.000" a lo que de verdad queda</h2>
+<p>El esquema de Daniel da USD 960.000 brutos y USD 800.000 para el terreno después de pagarle USD 4.000 por lote a INTEGRA. Con el plano real y la infraestructura presupuestada, la cuenta cambia así:</p>
+<div class="fig" id="bridgeFig" style="min-height:380px;margin-top:16px"><svg role="img" aria-label="Puente desde 40 lotes a USD 24.000 hasta el neto para el terreno"></svg></div>
+<p class="small mute" style="margin-top:8px">Montos en USD, sin IVA y antes del impuesto a las ganancias de cada socio.</p>
+</div></section>
+
+<section class="band alt" id="ventas"><div class="wrap">
+<h2 id="salesTitle">Ventas</h2>
+<div class="grid2">
+<div>
+<p>Precio de lista de USD 24.000 por lote (el valor que estima Daniel), más USD 25 por cada m² por encima de 520 m² para los lotes grandes. La mediana de los terrenos en venta en Carlos Paz ronda los USD 51/m²; nuestro precio promedio equivale a <span id="pm2"></span>.</p>
+<p>Ritmo de venta: <b>4 lotes por trimestre</b> desde que se aprueba el loteo (2027 T3). Primero se venden los 16 lotes de la Manzana B; la Manzana A sale a la venta en 2028 T3, cuando el vado y la calle A están terminados. Cobro: 40 % de anticipo y el saldo en 4 cuotas trimestrales (12 meses). Comercialización 3 % e impuestos sobre ventas 4 %.</p>
+</div>
+<div class="bars" id="salesBars"></div>
+</div>
+</div></section>
+
+<section class="band" id="capex"><div class="wrap">
+<h2 id="capexTitle">Infraestructura</h2>
+<p>Calles de ripio, agua, energía, vado y aprobaciones, con los mismos precios unitarios de la planilla de presupuesto aplicados a las longitudes de la Opción 3. La etapa 2 arranca recién cuando hay 8 lotes de la Manzana B vendidos.</p>
+<div class="grid2" style="margin-top:14px"><div class="bars" id="capexBars"></div><div><table id="capexTable"></table></div></div>
+</div></section>
+
+<section class="band alt" id="flujo"><div class="wrap">
+<h2 id="flowTitle">Flujo de fondos trimestral</h2>
+<p>Esquema de Daniel (opción A): el terreno paga la infraestructura y los USD 4.000 por lote a INTEGRA a medida que se vende. Los egresos de 2028 T1–T2 son la etapa 2, que ya se paga con los cobros de la Manzana B. La línea muestra la caja acumulada para Daniel.</p>
+<div class="legend"><span><i style="background:var(--limef)"></i>Cobros</span><span><i style="background:var(--terra)"></i>Infraestructura, INTEGRA, comercialización e impuestos</span><span><i style="background:var(--ink);height:2px"></i>Caja acumulada</span></div>
+<div class="fig" id="flowFig" style="min-height:360px"><svg role="img" aria-label="Flujo de fondos trimestral del loteo"></svg><div class="tip" id="flowTip"></div></div>
+<details style="margin-top:12px"><summary>Ver tabla trimestral</summary><div class="scroll"><table id="flowTable" style="font-size:14px;min-width:900px"></table></div></details>
+</div></section>
+
+<section class="band" id="opciones"><div class="wrap">
+<h2>Dos formas de hacerlo</h2>
+<p>La diferencia está en quién adelanta la plata antes de vender. Con las etapas el monto es chico, así que la opción A es la más simple; la B queda como alternativa si Daniel no quiere poner nada.</p>
+<div class="parties" id="parties"></div>
+<p class="small mute" style="margin-top:12px">En la opción B, INTEGRA cobra en lotes el valor de la infraestructura (con su margen) más los USD 4.000 por lote, a precio de lista y neto de comercialización e impuestos. Los lotes de INTEGRA se venden al mismo ritmo que los de Daniel.</p>
+</div></section>
+
+<section class="band alt" id="riesgo"><div class="wrap">
+<h2 id="riskTitle">Riesgo</h2>
+<p>Simulamos 3.000 futuros moviendo a la vez el precio de los lotes (−20 % a +10 %), el costo de la infraestructura (−10 % a +35 %), el ritmo de venta (entre 1,5 y 6 lotes por trimestre) y la demora en aprobar el loteo (hasta 3 trimestres).</p>
+<div class="ret" id="riskKpis"></div>
+<div class="grid2">
+<div><h3>Neto para el terreno (opción A)</h3><div class="fig" id="histFig" style="min-height:280px"><svg role="img" aria-label="Histograma del neto para el terreno"></svg></div></div>
+<div><h3>Qué lo mueve (±10 % en cada variable)</h3><div class="fig" id="tornFig" style="min-height:280px"><svg role="img" aria-label="Sensibilidad del neto para el terreno"></svg></div></div>
+</div>
+<p id="riskNote" style="margin-top:16px"></p>
+</div></section>
+
+<section class="band" id="simulador"><div class="wrap">
+<h2>Simulador</h2>
+<p>Mueva las palancas y se recalculan el presupuesto, las ventas, el flujo y el reparto.</p>
+<div class="sim" style="margin-top:18px">
+<div>
+<div class="ctl">
+<label for="v_price">Precio base por lote<output id="o_price"></output><input type="range" id="v_price" min="16000" max="34000" step="500" value="24000"></label>
+<label for="v_cost">Costo de infraestructura vs. presupuesto<output id="o_cost"></output><input type="range" id="v_cost" min="-20" max="50" step="5" value="0"></label>
+<label for="v_pace">Lotes vendidos por trimestre<output id="o_pace"></output><input type="range" id="v_pace" min="1" max="8" step="1" value="4"></label>
+<label for="v_delay">Demora en aprobar el loteo (trimestres)<output id="o_delay"></output><input type="range" id="v_delay" min="0" max="4" step="1" value="0"></label>
+<label for="v_fee">Pago a INTEGRA por lote<output id="o_fee"></output><input type="range" id="v_fee" min="0" max="8000" step="500" value="4000"></label>
+<label for="v_mg">Margen INTEGRA sobre la obra<output id="o_mg"></output><input type="range" id="v_mg" min="0" max="25" step="1" value="12"></label>
+</div>
+<div style="margin-top:16px;display:grid;gap:10px">
+<div class="seg"><button class="btn on" id="set1" type="button">Con subestación (etapa 2)</button><button class="btn" id="set0" type="button">Sin subestación (alcanza la red)</button></div>
+<div class="seg"><button class="btn on" id="al0" type="button">Sin alumbrado público</button><button class="btn" id="al1" type="button">Con alumbrado público</button></div>
+<div class="seg"><button class="btn on" id="mA" type="button">Opción A: paga el terreno</button><button class="btn" id="mB" type="button">Opción B: INTEGRA pone y cobra en lotes</button><button class="btn" id="reset" type="button">Restablecer</button></div>
+</div>
+</div>
+<div class="simout" aria-live="polite"><p style="margin:0;color:#cfd8e6" id="s_lab">Neto para Daniel</p><div class="big" id="s_main"></div><dl id="s_dl"></dl></div>
+</div>
+</div></section>
+
+<section class="band alt" id="ruta"><div class="wrap">
+<h2>Hoja de ruta</h2>
+<div class="tl">
+<div><b>2027 T1–T2</b><p>Relevamiento, verificación de superficies con el agrimensor, factibilidades, estudio hidráulico, consulta municipal por las calles sin retorno y aprobación del loteo.</p></div>
+<div><b>2027 T3–T4 · Etapa 1</b><p>Calles B-Norte y B-Sur, agua y energía desde Calle Roma. Venta de la Manzana B.</p></div>
+<div><b>2028 T1–T2 · Etapa 2</b><p>Con 8 lotes de la Manzana B vendidos: pasillo, vado, calle A y subestación.</p></div>
+<div><b>2028 T3 – 2029</b><p>Venta de la Manzana A (posible barrio cerrado con portón) y cobro de cuotas.</p></div>
+</div>
+<h3 style="margin-top:34px">Antes de comprometer dinero</h3>
+<ul>
+<li>Factibilidad del prestador para agua y energía: confirmar que la red de Calle Roma alcanza para la Manzana B y si hace falta la subestación (USD 28.000) para la Manzana A.</li><li>Verificar con el agrimensor las superficies del esquema (difieren del plano de mensura) y presentar la alternativa de giro en "T" para la calle A.</li>
+<li>Consulta a la Municipalidad: ancho de calles, enripiado aceptado y cesión de espacio verde.</li>
+<li>Dos cotizaciones de obra (movimiento de suelo y ripio; red eléctrica la cotiza FERMAG).</li>
+<li>Tasación de dos inmobiliarias de Carlos Paz para validar USD 24.000 por lote y el ritmo de venta.</li>
+</ul>
+</div></section>
+
+<section class="band" id="supuestos"><div class="wrap">
+<h2>Supuestos</h2>
+<div class="sup">
+<p><b>Lotes.</b> 31 lotes y 15.699 m² vendibles según el esquema de la Opción 3: 16 en la Manzana B y 15 en la Manzana A. Zona R4: mínimo 450 m² y 15 m de frente.</p>
+<p><b>Precios.</b> USD 24.000 por lote hasta 520 m² (dato de Daniel) y USD 25/m² adicional. Sin escalonamiento de precios.</p>
+<p><b>Infraestructura.</b> USD sin IVA a precios de Córdoba de diciembre de 2026, ±20 %. Calles: B-Norte 68 m, B-Sur 62 m, calle A 176 m y pasillo 45 m. Vado de 13 × 3 m. Incluye dirección técnica 6 %, imprevistos 10 % y margen de INTEGRA/FERMAG del 12 % sobre la obra.</p>
+<p><b>Tiempos.</b> Aprobación en 2 trimestres. Etapa 1 en 2027 T3–T4 y venta de la Manzana B desde 2027 T3. Etapa 2 en 2028 T1–T2, cuando hay 8 lotes de B vendidos; venta de la Manzana A desde 2028 T3. 4 lotes por trimestre, 40 % de anticipo y 4 cuotas trimestrales.</p>
+<p><b>Impuestos.</b> Comercialización 3 % e impuestos sobre ventas 4 % sobre lo cobrado. El impuesto a las ganancias depende de cada socio y no está descontado: validarlo con el contador.</p>
+<p><b>Tasa.</b> 12 % anual en dólares para el valor presente.</p>
+</div>
+<p class="small mute" style="margin-top:18px">AZ INTEGRA · Documento preliminar para conversaciones entre socios; Opción 3 por etapas; reemplaza la versión con calles con rotonda. Referencia de mercado: mediana de terrenos en Villa Carlos Paz, USD 51/m² (Mudafy, dic 2026).</p>
+</div></section>
+
+<script src="model.js"></script>
+<script>
+{
+const M = window.LTModel;
+const nf = (d) => new Intl.NumberFormat("es-AR", { maximumFractionDigits: d, minimumFractionDigits: d });
+const usd = (x) => (x < 0 ? "−" : "") + "USD " + nf(0).format(Math.round(Math.abs(x)));
+const ku = (x) => (x < 0 ? "−" : "") + nf(0).format(Math.round(Math.abs(x) / 1000)) + " k";
+const pct = (x, d = 1) => (isNaN(x) ? "n/d" : (x < 0 ? "−" : "") + nf(d).format(Math.abs(x) * 100) + " %");
+const $ = (id) => document.getElementById(id);
+const R = M.run(), B = R.Bg, P = R.p;
+const area = M.LOTS.reduce((a, l) => a + l.a, 0);
+const ctTot = R.rowsA.reduce((a, r) => a + r.ct, 0), feeTot = R.n * P.integraFee;
+$("heroKpis").innerHTML = [[usd(R.salesTot), "ventas de 31 lotes"], [usd(B.total), "infraestructura"], [usd(R.danA), "neto para Daniel"], [usd(R.integraA), "para AZ INTEGRA"], [usd(-R.peakA), "caja máxima a adelantar"]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+$("verdict").innerHTML = `<p><b>El loteo es un negocio chico y simple, y con la Opción 3 por etapas casi no necesita capital.</b> Entran 31 lotes, no 40. Vendidos a USD 24.000, más un extra por m² en los lotes grandes, suman ${usd(R.salesTot)}. Después de pagar ${usd(B.total)} de infraestructura, ${usd(ctTot)} de comercialización e impuestos y ${usd(feeTot)} a INTEGRA, a Daniel le quedan <b>${usd(R.danA)}</b> (${usd(R.danPerLot)} por lote). El esquema original suponía USD 800.000.</p>
+<p><b>Lo que cambian las etapas es la caja.</b> La Manzana B (16 lotes) se hace primero, por ${usd(B.sPre + B.E1.total)} entre estudios y obra. El vado, la calle A y la subestación (${usd(B.E2.total)}) se pagan con lo que ya se cobró de la Manzana B. Lo máximo que hay que adelantar baja a <b>${usd(-R.peakA)}</b>, contra unos USD 143.000 si se hacía todo junto. INTEGRA cobra ${usd(R.integraA)} sin poner capital.</p>`;
+// ----- puente -----
+const lostLots = (40 - R.n) * 24000, extra = R.salesTot - R.n * 24000;
+const steps = [["40 lotes × USD 24.000", 960000, "t"], ["9 lotes que no entran", -lostLots], ["Lotes más grandes", extra], ["Infraestructura", -B.total], ["Comercialización e impuestos", -ctTot], ["INTEGRA (USD 4.000 × 31)", -feeTot], ["Neto para el terreno", R.danA, "t"]];
+function drawBridge() {
+  const s = $("bridgeFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const pad = { l: 10, r: 10, t: 30, b: W < 600 ? 70 : 50 }, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, n = steps.length, bw = iw / n;
+  const y = (v) => pad.t + ih - (v / 1000000) * ih;
+  let run = 0, g = "";
+  steps.forEach(([k, v, t], i) => {
+    let y0, y1, col;
+    if (t) { y0 = y(v); y1 = y(0); col = i === 0 ? "var(--bar)" : "var(--limef)"; run = v; }
+    else { const a = run, b = run + v; y0 = y(Math.max(a, b)); y1 = y(Math.min(a, b)); col = v < 0 ? "var(--terra)" : "var(--limef)"; run = b; }
+    const x = pad.l + i * bw + bw * 0.15, w = bw * 0.7;
+    g += `<rect x="${x}" y="${y0}" width="${w}" height="${Math.max(1, y1 - y0)}" rx="3" fill="${col}"/>`;
+    g += `<text x="${x + w / 2}" y="${y0 - 8}" text-anchor="middle" font-size="13" font-weight="600" fill="var(--ink)">${t ? ku(v) : (v < 0 ? "−" : "+") + ku(Math.abs(v))}</text>`;
+    const words = k.split(" "), lines = W < 600 ? [words.slice(0, 2).join(" "), words.slice(2).join(" ")] : [k];
+    lines.forEach((ln, j) => (g += `<text x="${x + w / 2}" y="${H - pad.b + 18 + j * 15}" text-anchor="middle" font-size="${W < 600 ? 11 : 13}" fill="var(--mute)">${ln}</text>`));
+    if (i < n - 1) { const yy = y(run); g += `<line x1="${x + w}" x2="${x + bw}" y1="${yy}" y2="${yy}" stroke="var(--mute)" stroke-dasharray="3 3"/>`; }
+  });
+  g += `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/>`;
+  s.innerHTML = g;
+}
+const roB = new ResizeObserver(drawBridge); roB.observe($("bridgeFig"));
+// ----- ventas -----
+$("salesTitle").textContent = `Ventas: ${usd(R.salesTot)} en 31 lotes`;
+$("pm2").textContent = `USD ${nf(0).format(R.salesTot / area)}/m²`;
+const grpS = [["Manzana B · 16 lotes (etapa 1)", M.LOTS.filter((l) => l.man === "B")], ["Manzana A · 15 lotes (etapa 2)", M.LOTS.filter((l) => l.man === "A")]].map(([k, ls]) => [k, ls.reduce((a, l) => a + M.lotPrice(P, l.a), 0)]);
+const gm = Math.max(...grpS.map((x) => x[1]));
+$("salesBars").innerHTML = grpS.map(([k, v]) => `<div class="bar"><span>${k}</span><span>${usd(v)}</span><i><b class="l" style="width:${(v / gm) * 100}%"></b></i></div>`).join("") + `<p class="small mute" style="margin-top:8px">Último lote vendido: ${M.qLabel(R.lastSale)}; últimas cuotas cobradas un año después.</p>`;
+// ----- infraestructura -----
+$("capexTitle").textContent = `Infraestructura: ${usd(B.total)} (${usd(B.perLot)} por lote)`;
+const parts = [["Preliminares y aprobaciones", B.sPre], ["Etapa 1 · Manzana B", B.E1.total], ["Etapa 2 · Manzana A (vado, calle A, subestación)", B.E2.total]];
+const pmx = Math.max(...parts.map((x) => x[1]));
+$("capexBars").innerHTML = parts.map(([k, v]) => `<div class="bar"><span>${k}</span><span>${usd(v)} · ${pct(v / B.total, 0)}</span><i><b style="width:${(v / pmx) * 100}%"></b></i></div>`).join("");
+const noSet = (() => { const p = M.clone(M.BASE); p.pu.conSET = 0; return M.run(p).Bg.total; })();
+$("capexTable").innerHTML = `<tbody><tr><td>Calles de ripio</td><td class="n">${usd(B.sCal)}</td></tr><tr><td>Vado 13 × 3 m</td><td class="n">${usd(B.sVad)}</td></tr><tr><td>Red de agua</td><td class="n">${usd(B.sAg)}</td></tr><tr><td>Red eléctrica (incluye subestación)</td><td class="n">${usd(B.sLuz)}</td></tr><tr><td>Preliminares, proyecto y aprobaciones</td><td class="n">${usd(B.sPre)}</td></tr><tr><td>Dirección técnica 6 % + imprevistos 10 %</td><td class="n">${usd(B.dt + B.im)}</td></tr><tr><td>Margen INTEGRA / FERMAG 12 %</td><td class="n">${usd(B.mg)}</td></tr><tr class="tot"><td>Total sin IVA</td><td class="n">${usd(B.total)}</td></tr><tr><td>Si la red alcanza y no hace falta subestación</td><td class="n">${usd(noSet)}</td></tr></tbody>`;
+// ----- flujo -----
+function drawFlow() {
+  const s = $("flowFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const rows = R.rowsA, padL = W < 520 ? 44 : 60, padR = 12, padT = 16, padB = 40, iw = W - padL - padR, ih = H - padT - padB;
+  const inc = rows.map((r) => r.coll), out = rows.map((r) => -(r.infra + r.fee + r.ct)), cum = rows.map((r) => r.cum);
+  const max = Math.max(...inc, ...cum) * 1.08, min = Math.min(...out, ...cum) * 1.15;
+  const y = (v) => padT + ((max - v) / (max - min)) * ih, bw = iw / rows.length, x = (i) => padL + i * bw;
+  let g = ""; for (let t = Math.ceil(min / 100000) * 100000; t <= max; t += 100000) g += `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="var(--mute)">${t / 1000} k</text>`;
+  rows.forEach((r, i) => { g += `<rect x="${x(i) + bw * 0.2}" y="${y(inc[i])}" width="${bw * 0.6}" height="${Math.max(0, y(0) - y(inc[i]))}" fill="var(--limef)" rx="2"/><rect x="${x(i) + bw * 0.2}" y="${y(0) + 1}" width="${bw * 0.6}" height="${Math.max(0, y(out[i]) - y(0) - 1)}" fill="var(--terra)" rx="2"/>`; });
+  g += `<line x1="${padL}" x2="${W - padR}" y1="${y(0)}" y2="${y(0)}" stroke="var(--ink)"/><polyline fill="none" stroke="var(--ink)" stroke-width="2" points="${rows.map((r, i) => `${x(i) + bw / 2},${y(cum[i])}`).join(" ")}"/>`;
+  rows.forEach((r, i) => { g += `<circle cx="${x(i) + bw / 2}" cy="${y(cum[i])}" r="3.5" fill="var(--ink)"/>`; if (i % (W < 700 ? 4 : 2) === 0) g += `<text x="${x(i) + bw / 2}" y="${H - 14}" text-anchor="middle" font-size="12" fill="var(--mute)">${r.label}</text>`; });
+  const mi = cum.indexOf(Math.min(...cum)); g += `<text x="${x(mi) + bw / 2}" y="${y(cum[mi]) + 20}" text-anchor="middle" font-size="12" font-weight="600" fill="var(--ink)">mínimo ${usd(cum[mi])}</text>`;
+  rows.forEach((r, i) => (g += `<rect x="${x(i)}" y="${padT}" width="${bw}" height="${ih}" fill="transparent" data-i="${i}"/>`));
+  s.innerHTML = g; const tip = $("flowTip");
+  s.querySelectorAll("rect[data-i]").forEach((el) => { el.addEventListener("pointerenter", () => { const r = rows[+el.dataset.i]; tip.innerHTML = `<b>${r.label}</b><br>Cobros ${usd(r.coll)}<br>Infraestructura ${usd(r.infra)}<br>INTEGRA ${usd(r.fee)}<br>Acumulado ${usd(r.cum)}`; tip.style.display = "block"; tip.style.left = Math.min(W - 180, +el.getAttribute("x") + bw) + "px"; tip.style.top = "10px"; }); el.addEventListener("pointerleave", () => (tip.style.display = "none")); });
+}
+const roF = new ResizeObserver(drawFlow); roF.observe($("flowFig"));
+$("flowTitle").textContent = `Flujo de fondos: con las etapas, la caja nunca baja de ${usd(R.peakA)}`;
+const fr = (k, f, cls = "") => `<tr class="${cls}"><th>${k}</th>${R.rowsA.map((r) => `<td class="n">${ku(f(r))}</td>`).join("")}</tr>`;
+$("flowTable").innerHTML = `<thead><tr><th>USD miles</th>${R.rowsA.map((r) => `<th class="n">${r.label}</th>`).join("")}</tr></thead><tbody>` + fr("Cobros", (r) => r.coll) + fr("Infraestructura", (r) => -r.infra) + fr("INTEGRA USD 4.000/lote", (r) => -r.fee) + fr("Comercialización e impuestos", (r) => -r.ct) + fr("Caja del trimestre", (r) => r.cf, "tot") + fr("Acumulado", (r) => r.cum) + "</tbody>";
+// ----- opciones -----
+const party = (t, desc, rows) => `<div class="party"><h3>${t}</h3><p>${desc}</p>${rows.map(([k, v, hi]) => `<div class="row ${hi ? "hi" : ""}"><span>${k}</span><b>${v}</b></div>`).join("")}</div>`;
+$("parties").innerHTML = party("Opción A · el terreno paga la obra", "Es el esquema de Daniel: el emprendimiento contrata la infraestructura (INTEGRA la gerencia y ejecuta la parte eléctrica) y le paga a INTEGRA USD 4.000 por lote vendido.", [["Daniel adelanta en 2027", usd(-R.peakA)], ["Neto total para Daniel", usd(R.danA), true], ["Por lote", usd(R.danPerLot)], ["INTEGRA: USD 4.000 × 31 lotes", usd(feeTot)], ["INTEGRA: margen sobre la obra", usd(B.mg)], ["INTEGRA total", usd(R.integraA), true], ["INTEGRA pone capital", "no"]]) +
+ party("Opción B · INTEGRA pone la obra y cobra en lotes", `INTEGRA financia y ejecuta toda la infraestructura y se queda con ${R.lotsB} lotes, que vende al mismo ritmo. Daniel no pone un peso. Con las etapas, INTEGRA adelanta poco y recibe mucho: es una opción cara para Daniel.`, [["Daniel adelanta", "USD 0"], ["Neto total para Daniel (" + (R.n - R.lotsB) + " lotes)", usd(R.danB), true], ["INTEGRA adelanta en 2027", usd(-R.peakB)], ["INTEGRA: lotes recibidos", String(R.lotsB)], ["INTEGRA: ganancia neta", usd(R.intB), true], ["INTEGRA: TIR en dólares", R.irrIntB > 1 ? "más de 100 %" : pct(R.irrIntB, 0)], ["Riesgo de precio y velocidad", "lo comparte INTEGRA"]]);
+// ----- riesgo -----
+const MC = M.monteCarlo(3000);
+$("riskTitle").textContent = `Riesgo: en el peor 5 % de los casos, a Daniel le quedan ${usd(MC.danP5)}`;
+$("riskKpis").innerHTML = [[usd(MC.danMean), "neto esperado para Daniel"], [usd(MC.danP5), "peor 5 % (VaR 95 %)"], [usd(MC.danP95), "mejor 5 %"], [M.qLabel(MC.lastP90), "último lote vendido en el 90 % de los casos"], [usd(-MC.peakP5), "caja a adelantar en el peor 5 %"]].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+$("riskNote").innerHTML = `En ningún escenario simulado el loteo pierde plata: la infraestructura es chica frente a las ventas. El riesgo real es de <b>precio</b> y de <b>tiempo</b>: si los lotes se venden a USD 19.000–20.000 o a 2 por trimestre, el neto baja y la venta se estira hasta 2030. Por eso conviene tasar con dos inmobiliarias antes de fijar la lista.`;
+function drawHist() {
+  const s = $("histFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const d = MC.dan, lo = d[0], hi = d[d.length - 1], nb = W < 520 ? 18 : 28, bw = (hi - lo) / nb, bins = new Array(nb).fill(0);
+  d.forEach((v) => bins[Math.min(nb - 1, Math.floor((v - lo) / bw))]++);
+  const pad = { l: 12, r: 12, t: 14, b: 36 }, iw = W - pad.l - pad.r, ih = H - pad.t - pad.b, bmax = Math.max(...bins), cw = iw / nb, X = (v) => pad.l + ((v - lo) / (hi - lo)) * iw;
+  let g = bins.map((c, i) => `<rect x="${pad.l + i * cw + 1}" y="${pad.t + ih - (c / bmax) * ih}" width="${cw - 2}" height="${(c / bmax) * ih}" rx="2" fill="var(--bar)"><title>${usd(lo + i * bw)} a ${usd(lo + (i + 1) * bw)}: ${c} casos</title></rect>`).join("");
+  [[R.danA, "base"], [MC.danP5, "VaR 95 %"]].forEach(([v, t]) => (g += `<line x1="${X(v)}" x2="${X(v)}" y1="${pad.t}" y2="${pad.t + ih}" stroke="var(--ink)" stroke-dasharray="4 3"/><text x="${X(v) + 4}" y="${pad.t + 12}" font-size="12" fill="var(--ink)">${t}</text>`));
+  g += `<text x="${pad.l}" y="${H - 10}" font-size="12" fill="var(--mute)">${usd(lo)}</text><text x="${W - pad.r}" y="${H - 10}" font-size="12" text-anchor="end" fill="var(--mute)">${usd(hi)}</text>`;
+  s.innerHTML = g;
+}
+const roH = new ResizeObserver(drawHist); roH.observe($("histFig"));
+const TOR = M.tornado();
+function drawTorn() {
+  const s = $("tornFig").querySelector("svg"), W = s.clientWidth, H = s.clientHeight; if (!W) return;
+  const lw = W < 520 ? 130 : 200, pad = { l: lw, r: 60, t: 10, b: 30 }, iw = W - pad.l - pad.r, rh = (H - pad.t - pad.b) / TOR.length;
+  const m = Math.max(...TOR.map((t) => Math.max(Math.abs(t.lo), Math.abs(t.hi)))), X = (v) => pad.l + iw / 2 + (v / m) * (iw / 2);
+  let g = `<line x1="${X(0)}" x2="${X(0)}" y1="${pad.t}" y2="${H - pad.b}" stroke="var(--ink)"/>`;
+  TOR.forEach((t, i) => { const yy = pad.t + i * rh + rh * 0.22, h = rh * 0.56; [t.lo, t.hi].forEach((v) => (g += `<rect x="${Math.min(X(0), X(v))}" y="${yy}" width="${Math.max(1, Math.abs(X(v) - X(0)))}" height="${h}" rx="2" fill="${v < 0 ? "var(--terra)" : "var(--limef)"}"/>`)); g += `<text x="${pad.l - 8}" y="${yy + h / 2 + 4}" font-size="13" text-anchor="end" fill="var(--ink)">${t.k}</text><text x="${W - 4}" y="${yy + h / 2 + 4}" font-size="12" text-anchor="end" fill="var(--mute)">±${ku(Math.max(Math.abs(t.lo), Math.abs(t.hi)))}</text>`; });
+  s.innerHTML = g;
+}
+const roT = new ResizeObserver(drawTorn); roT.observe($("tornFig"));
+// ----- simulador -----
+const DEF = { price: 24000, cost: 0, pace: 4, delay: 0, fee: 4000, mg: 12 }; let SET = 1, AL = 0, MODE = "A";
+const fmt = { price: (v) => usd(v), cost: (v) => (v > 0 ? "+" : "") + v + " %", pace: (v) => v, delay: (v) => v, fee: (v) => usd(v), mg: (v) => v + " %" };
+function sim() {
+  const v = {}; Object.keys(DEF).forEach((k) => { v[k] = +$("v_" + k).value; $("o_" + k).textContent = fmt[k](v[k]); });
+  const p = M.clone(M.BASE); p.price = v.price; p.costF = 1 + v.cost / 100; p.pace = v.pace; p.delay = v.delay; p.integraFee = v.fee; p.margenIntegra = v.mg / 100; p.pu.conSET = SET; p.pu.conAlumbrado = AL;
+  const r = M.run(p);
+  if (MODE === "A") { $("s_lab").textContent = "Neto para Daniel (opción A)"; $("s_main").textContent = usd(r.danA);
+    $("s_dl").innerHTML = [["Ventas", usd(r.salesTot)], ["Infraestructura", usd(r.Bg.total)], ["Por lote", usd(r.Bg.perLot)], ["Daniel adelanta", usd(-r.peakA)], ["Neto por lote", usd(r.danPerLot)], ["Total para INTEGRA", usd(r.integraA)], ["Último lote vendido", M.qLabel(r.lastSale)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(""); }
+  else { $("s_lab").textContent = "Neto para Daniel (opción B)"; $("s_main").textContent = usd(r.danB);
+    $("s_dl").innerHTML = [["Ventas", usd(r.salesTot)], ["Infraestructura", usd(r.Bg.total)], ["Lotes para INTEGRA", String(r.lotsB)], ["INTEGRA adelanta", usd(-r.peakB)], ["Ganancia de INTEGRA", usd(r.intB)], ["TIR de INTEGRA", r.irrIntB > 1 ? "más de 100 %" : pct(r.irrIntB, 0)], ["Último lote vendido", M.qLabel(r.lastSale)]].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join(""); }
+}
+Object.keys(DEF).forEach((k) => $("v_" + k).addEventListener("input", sim));
+const tog = (on, off, cb) => { $(on).onclick = () => { $(on).classList.add("on"); $(off).classList.remove("on"); cb(); sim(); }; };
+tog("set1", "set0", () => (SET = 1)); tog("set0", "set1", () => (SET = 0)); tog("al0", "al1", () => (AL = 0)); tog("al1", "al0", () => (AL = 1)); tog("mA", "mB", () => (MODE = "A")); tog("mB", "mA", () => (MODE = "B"));
+$("reset").onclick = () => { Object.keys(DEF).forEach((k) => ($("v_" + k).value = DEF[k])); $("set1").click(); $("al0").click(); $("mA").click(); };
+sim();
+}
+</script>
+</body>
+</html>

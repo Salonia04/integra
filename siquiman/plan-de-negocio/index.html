@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex, nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Les Versants Salud & Vida · Plan de negocio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: analista de inversión que presenta a un comité: sobrio, directo, cada cifra con su supuesto.
+   IDEA: un memorándum de inversión encuadernado con la marca AZ INTEGRA: portada con el campus, luego el cuaderno de números.
+   PICTURE: la vista aérea del campus al atardecer; después, el flujo de fondos 2027–2042 como figura central.
+   COLOUR and TYPE: azul marino y verde lima de AZ INTEGRA sobre blanco; terracota del render solo para riesgo. Lexend (como el logo) + Source Sans 3.
+   LAYOUT: bandas a todo ancho, contenido a 1240px, índice desplazable arriba, tablas alineadas a la derecha. */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1424);--alt:light-dark(#f2f5ee,#121d31);--ink:light-dark(#16243d,#e8edf5);--mute:light-dark(#56627a,#9eabc2);--navy:#16243d;--lime:light-dark(#86a312,#b5d42c);--limef:#a6c61a;--terra:light-dark(#b8472f,#e0765c);--line:light-dark(#dfe4ea,#26344d);--card:light-dark(#ffffff,#101a2c)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Lexend,system-ui,sans-serif;line-height:1.08;text-wrap:balance;margin:0 0 .5em;font-weight:600}
+h2{font-size:clamp(28px,3.6vw,44px)}h3{font-size:20px;line-height:1.25}
+p{margin:0 0 1em;max-width:70ch}.mute{color:var(--mute)}.small{font-size:14px}
+.band{padding:clamp(36px,5vw,80px) max(5vw,16px)}.alt{background:var(--alt)}.wrap{max-width:1240px;margin:0 auto}
+.fig{position:relative;min-height:340px}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+pre,.scroll{overflow-x:auto}html{scroll-padding-top:72px;scroll-behavior:smooth}
+table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{font-weight:600;font-size:14px;color:var(--mute)}td.n,th.n{text-align:right;white-space:nowrap}tr.tot td{font-weight:700;border-top:2px solid var(--ink)}
+@media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mute);font-size:13px}.stack td:empty{display:none}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+<style id="volver-css">
+.volver-btn{position:fixed;top:max(14px,env(safe-area-inset-top));left:max(14px,env(safe-area-inset-left));z-index:2147483000;width:46px;height:46px;display:grid;place-items:center;border-radius:14px;background:rgba(20,52,104,.78);-webkit-backdrop-filter:blur(16px) saturate(170%);backdrop-filter:blur(16px) saturate(170%);border:1px solid rgba(255,255,255,.28);box-shadow:0 6px 20px rgba(8,20,45,.35),inset 0 1px 0 rgba(255,255,255,.28);transition:transform .15s,background .15s;text-decoration:none}
+.volver-btn svg{width:22px;height:22px;stroke:#fff;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.volver-btn:hover,.volver-btn:focus-visible{background:rgba(34,82,150,.68);transform:translateY(-1px);outline:none}
+/* deja lugar al botón para que no tape menús ni logos */
+.nav .wrap,nav.toc .scroll{padding-left:max(5vw,72px)!important}
+.hero .top{padding-left:0}
+</style>
+</head>
+<body>
+<a class="volver-btn" href="../" aria-label="Volver" title="Volver"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></a>
+
+
+<style>
+.nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.nav .wrap{display:flex;gap:18px;align-items:center;padding:10px max(5vw,16px)}
+.nav img{height:30px;flex:none;background:#fff;border-radius:4px;padding:3px 6px}
+.nav .scroll{display:flex;gap:4px;white-space:nowrap;scrollbar-width:none}
+.nav a{color:var(--ink);text-decoration:none;font-size:15px;padding:10px 10px;border-radius:6px;flex:none}.nav a:hover,.nav a:focus-visible{background:var(--alt);outline:none}
+@media(min-width:900px){.nav{position:sticky}}@media(max-width:899px){.nav{position:relative}}
+</style>
+<nav class="nav"><div class="wrap"><img src="img/logo.png" alt="AZ INTEGRA"><div class="scroll">
+<a href="#tesis">Tesis</a><a href="#proyecto">Proyecto</a><a href="#capex">Presupuesto</a><a href="#ingresos">Ingresos</a><a href="#flujo">Flujo</a><a href="#retornos">Retornos</a><a href="#riesgo">Riesgo y VaR</a><a href="#simulador">Simulador</a><a href="#estructura">Estructura</a><a href="#ruta">Hoja de ruta</a><a href="#supuestos">Supuestos</a>
+</div></div></nav>
+
+<style>
+.hero{position:relative;min-height:min(92vh,820px);display:grid;align-items:end;color:#fff;background:#0c1424}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(12,20,36,.15) 0%,rgba(12,20,36,.35) 45%,rgba(12,20,36,.92) 100%)}
+.hero .wrap{position:relative;z-index:1;width:100%;padding:0 max(5vw,16px) clamp(28px,5vw,56px)}
+.hero h1{font-size:clamp(36px,5.6vw,68px);max-width:16ch;font-weight:700;margin-bottom:.25em}
+.hero .lead{font-size:clamp(17px,1.6vw,21px);max-width:62ch;color:#dfe7f2}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.18);border-radius:10px;overflow:hidden;margin-top:26px}
+.kpis div{background:rgba(12,20,36,.72);padding:14px 16px}.kpis b{display:block;font:600 clamp(24px,2.6vw,34px)/1.1 Lexend,sans-serif;color:#c9e34a;white-space:nowrap}.kpis span{font-size:14px;color:#cfd8e6}
+</style>
+<header class="hero">
+<img src="img/r6.jpg" alt="Vista aérea del campus Les Versants Salud & Vida al atardecer">
+<div class="wrap">
+<p style="color:#c9e34a;font-weight:600;margin-bottom:.4em">Memorándum de inversión · Villa Parque Siquimán, Punilla, Córdoba · diciembre 2026</p>
+<h1>Les Versants Salud &amp; Vida</h1>
+<p class="lead">Un campus de salud y vida asistida para adultos mayores en las sierras de Córdoba: centro médico, residencia de cuidados, casas y departamentos con servicios, sobre un terreno que aporta el sponsor. Producto de muy alta gama en alquiler con servicios, renta recurrente y salida por valor de activo operando.</p>
+<div class="kpis" id="heroKpis"></div>
+</div>
+</header>
+
+<style>
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:clamp(20px,3vw,44px)}
+.grid4{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:18px}
+.pt{border-top:3px solid var(--limef);padding-top:14px}.pt h3{margin-bottom:.35em}.pt p{font-size:16px;margin:0}
+.src{font-size:13px;color:var(--mute);margin-top:14px}
+</style>
+<section class="band" id="tesis"><div class="wrap">
+<h2>Por qué este negocio, aquí y ahora</h2>
+<p class="mute">Cuatro motores que se refuerzan entre sí. Ninguna de las unidades depende de una sola fuente de ingresos.</p>
+<div class="grid4" style="margin-top:26px">
+<div class="pt"><h3>Muy alta gama, sin competencia local</h3><p>En Córdoba las residencias habilitadas cobran desde unos $520.000 hasta cerca de $4 millones por mes. Apuntamos por encima de ese techo: $6 millones por habitación de residencia y $12 millones por casa jardín con expensas y servicios, para un público que hoy no encuentra este producto en Punilla.</p></div>
+<div class="pt"><h3>Ancla de salud</h3><p>El Centro de Salud da la razón de ser al barrio: guardia, consultorios, laboratorio, imágenes y telemedicina. Atiende a residentes, al loteo Les Versants y a la comunidad del valle.</p></div>
+<div class="pt"><h3>El campus vende hacia afuera</h3><p>La cocina de viandas, kinesiología, rehabilitación, odontología, el centro de salud y el club venden también al loteo Les Versants y a la comunidad del valle. La renta no depende solo de quienes viven adentro.</p></div>
+<div class="pt"><h3>Terreno sin desembolso</h3><p>El terreno (~4,3 ha junto a la vertiente) entra como aporte en especie del sponsor. El capital del inversor va íntegro a obra y operación.</p></div>
+</div>
+<p class="src">Fuentes de mercado: aranceles de residencias en Córdoba (InfoNegocios, 2026); valores de tierra en Villa Parque Siquimán (portales inmobiliarios, 2026). Detalle en Supuestos.</p>
+</div></section>
+
+<style>
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;scrollbar-width:thin}
+.gal figure{flex:0 0 min(86%,760px);margin:0;scroll-snap-align:start}.gal img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:8px;display:block}
+.gal figcaption{font-size:14px;color:var(--mute);padding-top:6px}
+.galnav{display:flex;gap:8px;justify-content:flex-end;margin:-6px 0 12px}
+.btn{font:600 15px "Source Sans 3",sans-serif;min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--card);color:var(--ink);cursor:pointer}.btn:focus-visible{outline:3px solid var(--limef);outline-offset:2px}
+.btn.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+.units{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,270px),1fr));gap:14px;margin-top:26px}
+.unit{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:18px}.unit h3{font-size:18px}.unit p{font-size:15px;margin:0}
+.unit .tag{display:inline-block;font-size:13px;font-weight:600;background:color-mix(in srgb,var(--limef) 22%,transparent);padding:2px 9px;border-radius:20px;margin-bottom:8px}
+</style>
+<section class="band alt" id="proyecto"><div class="wrap">
+<h2>El proyecto: cuatro unidades, un solo campus</h2>
+<p>El diseño ya está desarrollado (implantación, núcleo de servicios, tipologías y renders). Para el plan de negocio reordenamos el programa por unidad de negocio y por habilitación: la normativa de Córdoba exige que el establecimiento geriátrico tenga destino exclusivo y que el consultorio cuente con acceso propio desde la calle. Por eso la residencia ocupa su propio edificio y el hotel pasa al edificio de servicios.</p>
+<div class="galnav"><button class="btn" id="gPrev" aria-label="Imagen anterior">‹</button><button class="btn" id="gNext" aria-label="Imagen siguiente">›</button></div>
+<div class="gal" id="gal">
+<figure><img src="img/r1.jpg" alt="Ingreso al Centro de Salud"><figcaption>Ingreso al Centro de Salud con acceso propio desde la calle.</figcaption></figure>
+<figure><img src="img/r3.jpg" alt="Patio sensorial"><figcaption>Patio sensorial de la residencia de cuidados.</figcaption></figure>
+<figure><img src="img/r4.jpg" alt="Casa jardín"><figcaption>Casa jardín con galería norte, en alquiler con expensas y servicios.</figcaption></figure>
+<figure><img src="img/r5.jpg" alt="Vertiente y núcleo"><figcaption>La vertiente y el núcleo de servicios: el paisaje como parte del valor.</figcaption></figure>
+<figure><img src="img/r2.jpg" alt="Vista lateral del ingreso"><figcaption>Pórtico de salud y conectores cubiertos.</figcaption></figure>
+<figure><img src="img/plano.jpg" alt="Plano de implantación"><figcaption>Implantación general del campus.</figcaption></figure>
+</div>
+<div class="units">
+<div class="unit"><span class="tag">Unidad 1 · Salud</span><h3>Centro de Salud y Dispensario</h3><p>880 m² · guardia, consultorios, odontología, kinesiología, vacunatorio, laboratorio, farmacia, imágenes y telemedicina. Habilitación propia (Ley 9847) y acceso por calle; atiende a residentes, al barrio y a pacientes externos.</p></div>
+<div class="unit"><span class="tag">Unidad 2 · Cuidados</span><h3>Residencia de cuidados</h3><p>2.900 m² · 48 habitaciones, estar, enfermería, dirección médica, centro de día de 20 plazas. Edificio de destino exclusivo (Ley 7872).</p></div>
+<div class="unit"><span class="tag">Unidad 3 · Hospitalidad</span><h3>Servicios y hotel boutique</h3><p>1.100 m² · cocina central de viandas (también para el barrio y la comunidad), lavandería, restaurante abierto y 5 suites para familias y estadías de recuperación.</p></div>
+<div class="unit"><span class="tag">Unidad 4 · Viviendas</span><h3>Barrio con servicios</h3><p>48 casas jardín (en dos fases) y 12 departamentos asistidos en alquiler con expensas y servicios incluidos, domótica y telemonitoreo.</p></div>
+</div>
+</div></section>
+
+<style>
+.cap{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:900px){.cap{grid-template-columns:1fr}}
+.bars{display:grid;gap:10px}.bar{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;font-size:15px}.bar i{grid-column:1/-1;height:12px;border-radius:3px;background:var(--line);overflow:hidden;display:block}.bar i b{display:block;height:100%;background:var(--navy)}
+:root[data-theme=dark] .bar i b{background:#8fa6c9}@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .bar i b{background:#8fa6c9}}
+.bar i b.l{background:var(--limef)}.bar span:last-of-type{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.big{font:700 clamp(34px,4vw,52px)/1 Lexend,sans-serif;white-space:nowrap}
+</style>
+<section class="band" id="capex"><div class="wrap">
+<h2 id="capexTitle">Presupuesto de inversión</h2>
+<p>Presupuesto aproximado a costo directo + gerenciamiento, en dólares sin IVA, con precios de Córdoba de noviembre de 2026. Incluye proyecto y habilitaciones, tecnología (BMS, domótica, llamado de enfermería, CCTV, solar), equipamiento médico, mobiliario, imprevistos y capital de trabajo inicial. No incluye el terreno, que se aporta en especie.</p>
+<div class="cap" style="margin-top:22px">
+<div class="scroll"><table class="stack" id="capexTable"><thead><tr><th>Rubro</th><th class="n">m²</th><th class="n">USD/m²</th><th class="n">Fase 1</th><th class="n">Fase 2</th></tr></thead><tbody></tbody></table></div>
+<div>
+<p class="mute" style="margin-bottom:4px">Inversión total</p><div class="big" id="capexBig"></div>
+<p class="small mute" id="capexPer" style="margin-top:6px"></p>
+<h3 style="margin-top:26px">Dónde va cada dólar</h3>
+<div class="bars" id="capexBars"></div>
+</div>
+</div>
+</div></section>
+
+<section class="band alt" id="ingresos"><div class="wrap">
+<h2 id="revTitle">Ingresos del año estabilizado</h2>
+<p>Año 2032, con todas las unidades operando. Las tarifas se cobran en pesos y se ajustan por inflación; el modelo las convierte a dólares constantes a $1.640 por dólar.</p>
+<div class="grid2" style="margin-top:22px">
+<div><h3>Ingresos y EBITDA por línea (USD/año)</h3><div class="bars" id="segBars"></div><p class="small mute" style="margin-top:10px">Barra azul: ingresos. Barra verde: EBITDA de la línea, antes de la estructura central.</p></div>
+<div><h3>Precios de referencia</h3>
+<div class="scroll"><table class="stack" id="priceTable"><thead><tr><th>Concepto</th><th class="n">Precio USD</th><th>Base</th></tr></thead><tbody></tbody></table></div>
+</div>
+</div>
+</div></section>
+
+<style>
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:14px;color:var(--mute);margin:4px 0 8px}.legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:baseline}
+</style>
+<section class="band" id="flujo"><div class="wrap">
+<h2 id="flowTitle">Flujo de fondos 2027–2042</h2>
+<p>Dos años de obra financiados con capital y deuda; desde 2029 la operación crece hasta estabilizarse en 2032. En 2042 se valoriza el activo en operación (salida o refinanciación).</p>
+<div class="legend"><span><i style="background:var(--terra)"></i>Obra (CAPEX)</span><span><i style="background:#3d5a8a"></i>EBITDA operativo neto de mantenimiento</span><span><i style="background:#8a94a6"></i>Impuesto a las ganancias</span><span><i style="background:var(--ink);height:2px"></i>Acumulado del capital propio</span></div>
+<div class="fig" id="flowFig" style="min-height:380px"><svg role="img" aria-label="Flujo de fondos anual"></svg></div>
+<p class="small mute">El valor terminal de 2042 no se dibuja en la escala para no aplastar los años operativos; figura en la tabla.</p>
+<details style="margin-top:14px"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">Ver tabla anual completa</summary>
+<div class="scroll"><table id="flowTable" style="font-size:14px;min-width:880px"></table></div></details>
+</div></section>
+
+<style>
+.ret{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:14px;margin:24px 0}
+.ret div{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px}.ret b{display:block;font:700 clamp(22px,2.3vw,30px)/1.15 Lexend,sans-serif}.ret span{font-size:14px;color:var(--mute)}
+.pos{color:var(--lime)}.neg{color:var(--terra)}
+</style>
+<section class="band alt" id="retornos"><div class="wrap">
+<h2 id="retTitle">Retornos</h2>
+<p id="retLead"></p>
+<div class="ret" id="retKpis"></div>
+<h3>Escenarios</h3>
+<div class="scroll"><table class="stack" id="scenTable"><thead><tr><th>Escenario</th><th>Qué cambia</th><th class="n">TIR proyecto</th><th class="n">TIR inversor</th><th class="n">VAN 12 %</th><th class="n">Capital máx.</th></tr></thead><tbody></tbody></table></div>
+<p class="small mute" style="margin-top:10px">TIR proyecto: sin deuda, antes de repartir. TIR inversor: flujo del capital propio con 30 % de deuda y cascada de distribución (ver Estructura). Capital máx.: aporte de capital acumulado en el peor momento.</p>
+</div></section>
+
+<style>
+.risk{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,480px),1fr));gap:clamp(20px,3vw,44px)}
+</style>
+<section class="band" id="riesgo"><div class="wrap">
+<h2 id="riskTitle">Riesgo: Monte Carlo y valor en riesgo</h2>
+<p>Simulamos 4.000 futuros posibles moviendo a la vez costo de obra, tarifa y ocupación de la residencia, precio y ocupación de los alquileres, demanda del centro de salud y de los servicios externos, tipo de cambio, costo laboral en dólares, múltiplo de salida y la posibilidad de un año de demora en el llenado. Los rangos están sesgados a la baja a propósito: el modelo castiga más el sobrecosto que el ahorro.</p>
+<div class="ret" id="riskKpis"></div>
+<div class="risk">
+<div><h3>Distribución de la TIR del proyecto</h3><div class="fig" id="histFig" style="min-height:300px"><svg role="img" aria-label="Histograma de TIR simulada"></svg></div></div>
+<div><h3>Qué mueve el VAN (±10 % en cada variable)</h3><div class="fig" id="tornFig" style="min-height:330px"><svg role="img" aria-label="Gráfico de tornado de sensibilidad"></svg></div></div>
+</div>
+<p id="riskNote" style="margin-top:18px"></p>
+</div></section>
+
+<style>
+.sim{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,3vw,44px);align-items:start}
+@media(max-width:860px){.sim{grid-template-columns:1fr}}
+.ctl{display:grid;gap:14px}.ctl label{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 10px;font-size:15px;font-weight:600}
+.ctl output{font-variant-numeric:tabular-nums;white-space:nowrap}
+.ctl input[type=range]{grid-column:1/-1;width:100%;height:32px;accent-color:#7f9a10}
+.seg{display:flex;gap:6px;flex-wrap:wrap}
+.simout{background:var(--navy);color:#fff;border-radius:12px;padding:clamp(18px,3vw,30px);position:sticky;top:80px}
+.simout .big{color:#c9e34a}.simout dl{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 14px;margin:18px 0 0;font-size:16px}.simout dd{margin:0;text-align:right;font-weight:700;white-space:nowrap;font-variant-numeric:tabular-nums}.simout dt{color:#cfd8e6}
+</style>
+<section class="band alt" id="simulador"><div class="wrap">
+<h2>Simulador: pruebe sus propios supuestos</h2>
+<p>Mueva las palancas y el modelo completo se recalcula en el momento: obra, alquileres, operación, impuestos, deuda y salida.</p>
+<div class="sim" style="margin-top:20px">
+<div class="ctl" id="ctl">
+<label>Costo de obra vs. presupuesto<output id="o_cap"></output><input type="range" id="v_cap" min="-15" max="30" step="1" value="0"></label>
+<label>Alquiler casa jardín con expensas (por mes)<output id="o_fee"></output><input type="range" id="v_fee" min="5" max="16" step="0.5" value="12"></label>
+<label>Ocupación de viviendas<output id="o_ocu"></output><input type="range" id="v_ocu" min="50" max="97" step="1" value="90"></label>
+<label>Habitación de residencia (por mes)<output id="o_tar"></output><input type="range" id="v_tar" min="3" max="8" step="0.25" value="6"></label>
+<label>Ocupación residencia<output id="o_occ"></output><input type="range" id="v_occ" min="65" max="97" step="1" value="90"></label>
+<label>Facturación Centro de Salud (USD/año)<output id="o_sal"></output><input type="range" id="v_sal" min="600000" max="1800000" step="50000" value="1200000"></label>
+<label>Múltiplo de salida (veces EBITDA)<output id="o_exit"></output><input type="range" id="v_exit" min="5" max="12" step="0.5" value="9"></label>
+<label>Deuda sobre la fase 1<output id="o_debt"></output><input type="range" id="v_debt" min="0" max="50" step="5" value="30"></label>
+<label>Tasa de descuento<output id="o_rate"></output><input type="range" id="v_rate" min="8" max="18" step="0.5" value="12"></label>
+<div><p style="font-size:15px;font-weight:600;margin:0 0 6px">Terreno</p><div class="seg"><button class="btn on" id="t_ap" type="button">Aportado por el sponsor</button><button class="btn" id="t_co" type="button">Comprado (USD <span id="landV"></span>)</button><button class="btn" id="reset" type="button">Restablecer</button></div></div>
+</div>
+<div class="simout" aria-live="polite">
+<p style="margin:0;color:#cfd8e6">TIR del inversor</p><div class="big" id="s_inv"></div>
+<dl id="s_dl"></dl>
+</div>
+</div>
+</div></section>
+
+<style>
+.flow{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;counter-reset:w}
+.flow div{border:1px solid var(--line);border-radius:10px;padding:14px;background:var(--card)}.flow h3{font-size:17px}.flow p{font-size:15px;margin:0}
+</style>
+<section class="band" id="estructura"><div class="wrap">
+<h2>Estructura propuesta para el inversor</h2>
+<div class="grid2">
+<div>
+<p><b>Vehículo.</b> Un fideicomiso o sociedad de propósito específico dueño de los inmuebles, con cuatro sociedades operadoras separadas (salud, residencia, hospitalidad y administración del barrio), cada una con su habilitación y su presupuesto, tal como recomienda el análisis de viabilidad de AZ INTEGRA. Los servicios compartidos (cocina, lavandería, mantenimiento, BMS) se facturan entre unidades por contrato.</p>
+<p><b>Aportes.</b> El inversor aporta el capital en efectivo. El sponsor aporta el terreno, el proyecto ejecutivo y el gerenciamiento de obra, y AZ INTEGRA integra la tecnología (BMS, domótica, telemonitoreo) a costo.</p>
+<p><b>Cascada de distribución.</b> 1) El inversor recupera el 100 % de su capital más un retorno preferente del 10 % anual en dólares. 2) Luego, el excedente se reparte 75 % inversor y 25 % sponsor. Así el sponsor solo gana cuando el inversor ya cobró.</p>
+<p><b>Deuda.</b> Hasta 30 % de la fase 1 con financiamiento en dólares (bancario, obligaciones negociables o leasing de equipamiento), amortizable en 2032–2035.</p>
+</div>
+<div>
+<h3 id="useTitle">Uso de los fondos</h3>
+<div class="bars" id="useBars"></div>
+<h3 style="margin-top:24px">Condiciones para liberar fondos</h3>
+<div class="flow">
+<div><h3>Puerta 1</h3><p>Prefactibilidad de habilitación aprobada (Ministerio de Salud) y estudio de demanda firmado.</p></div>
+<div><h3>Puerta 2</h3><p>Reservas firmadas por el 40 % de las viviendas de la fase 1 y convenios con dos obras sociales o prepagas.</p></div>
+<div><h3>Puerta 3</h3><p>Fase 2 de viviendas solo con 60 % de la fase 1 ocupada.</p></div>
+</div>
+</div>
+</div>
+</div></section>
+
+<style>
+.foda{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
+.foda div{border-radius:10px;padding:16px;background:var(--card);border:1px solid var(--line)}.foda h3{font-size:17px}.foda ul{margin:0;padding-left:18px;font-size:15px}
+.tl{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,190px),1fr));gap:0;margin-top:20px;border-top:3px solid var(--limef)}
+.tl div{padding:14px 14px 0 0}.tl b{font:600 22px Lexend,sans-serif;display:block}.tl p{font-size:15px;margin:4px 0 0}
+</style>
+<section class="band alt" id="ruta"><div class="wrap">
+<h2>Fortalezas, riesgos y cómo los mitigamos</h2>
+<div class="foda">
+<div><h3>Fortalezas</h3><ul><li>Terreno disponible junto a la vertiente, sin costo de compra.</li><li>Diseño, renders y programa ya desarrollados.</li><li>Equipo con 35+ años en automatización y gestión de proyectos.</li><li>Producto diferencial: salud, servicios y tecnología en un solo lugar.</li></ul></div>
+<div><h3>Oportunidades</h3><ul><li>Envejecimiento de la población y migración de jubilados a las sierras.</li><li>Oferta premium casi inexistente en Punilla.</li><li>Convenios con obras sociales, prepagas y turismo de salud.</li></ul></div>
+<div><h3>Debilidades</h3><ul><li>Inversión inicial alta antes de facturar.</li><li>Dependencia de personal médico y de enfermería calificado.</li><li>Marca nueva en el segmento.</li></ul></div>
+<div><h3>Amenazas y mitigantes</h3><ul><li>Habilitaciones demoradas → puertas de inversión y unidades separadas.</li><li>Sobrecosto → gerenciamiento a costo + fee y 7 % de imprevistos.</li><li>Inestabilidad macro → alquileres indexados por inflación y contratos con ajuste periódico.</li></ul></div>
+</div>
+<h2 style="margin-top:48px">Hoja de ruta</h2>
+<div class="tl">
+<div><b>2027 S1</b><p>Habilitaciones, estudio de demanda, proyecto ejecutivo, lanzamiento comercial con lista de espera y reservas.</p></div>
+<div><b>2027–2028</b><p>Obra de fase 1: infraestructura, Centro de Salud, residencia, servicios, 30 viviendas.</p></div>
+<div><b>2029</b><p>Apertura. Centro de Salud y residencia en rampa; mudanza de los primeros residentes.</p></div>
+<div><b>2029–2030</b><p>Fase 2: 30 casas jardín, con la fase 1 ocupada en al menos 60 %.</p></div>
+<div><b>2032</b><p>Operación estabilizada. Comienza la amortización de la deuda.</p></div>
+</div>
+</div></section>
+
+<style>
+.sup{columns:2 360px;column-gap:40px;font-size:15px}.sup p{break-inside:avoid;margin-bottom:.7em}
+</style>
+<section class="band" id="supuestos"><div class="wrap">
+<h2>Supuestos y límites de este análisis</h2>
+<div class="sup">
+<p><b>Moneda.</b> Dólares constantes, sin IVA. Tarifas en pesos convertidas a ~$1.640 por dólar (diciembre 2026); el riesgo de que el peso se deprecie más rápido que los ajustes está incluido en la simulación.</p>
+<p><b>Costos de obra.</b> Rango de USD 650–1.000/m² según uso, coherente con el rango de USD 700–1.300/m² de referencia para Córdoba y con nuestras cotizaciones de mano de obra UOCRA de noviembre 2026. Semicubiertos a USD 380/m². Gerenciamiento 8 %, proyecto y habilitaciones 5 %, imprevistos 7 %.</p>
+<p><b>Terreno.</b> ~43.000 m² valuados en USD 25/m² (USD <span class="landT"></span>), según criterio del sponsor; algo por encima del rango publicado de USD 14–22/m² para lotes de la zona. Escenario alternativo: compra al contado en 2027.</p>
+<p><b>Residencia.</b> 48 habitaciones a $6 millones por mes (≈ USD 3.660), 50 % por encima del techo publicado del segmento premium cordobés: es el supuesto más exigente del plan y debe validarse con el estudio de demanda. Ocupación 90 %. 48 personas de plantel a USD 1.150/mes con cargas; otros costos 30 % de los ingresos.</p>
+<p><b>Viviendas.</b> Alquiler con expensas y servicios incluidos: casas jardín $12 millones por mes (≈ USD 7.300); departamentos $9 millones (1 dormitorio) y $10,5 millones (2 dormitorios), valores propuestos por AZ INTEGRA en proporción a las casas. Ocupación 90 %. Costos de operación (expensas, mantenimiento, limpieza, conserjería, seguros, comercialización) 32 % del alquiler.</p>
+<p><b>Servicios externos.</b> Viandas y catering para el loteo y la comunidad USD 520.000/año (≈ 220 viandas diarias), margen 22 %. Kinesiología, rehabilitación, odontología y podología USD 560.000/año, margen 28 %.</p>
+<p><b>Centro de Salud.</b> Facturación estabilizada USD 1,2 M/año (consultas, imágenes, laboratorio, guardia, kinesiología), margen EBITDA 16 %.</p>
+<p><b>Hotel.</b> 5 suites, tarifa USD 115/noche y 60 % de ocupación, por debajo de los hoteles 4★ de Carlos Paz; más restaurante abierto al público.</p>
+<p><b>Impuestos y salida.</b> Ganancias 35 %, amortización 3,5 % anual. Salida en 2042 a 9 veces EBITDA. Tasa de descuento 12 % en dólares.</p>
+<p><b>Qué no es.</b> Es un presupuesto aproximado (±20 %) y un modelo de prefactibilidad. Antes de comprometer capital hacen falta estudio de demanda, cómputo del proyecto ejecutivo, dictamen legal de habilitaciones y estructura fiscal validada por el contador.</p>
+</div>
+<p class="small mute" style="margin-top:20px">AZ INTEGRA S.A.S. · Ingeniería y Gestión de Proyectos · Córdoba, diciembre de 2026. Documento preliminar para conversaciones con inversores; no constituye oferta pública de valores.</p>
+</div></section>
+
+<script src="model.js"></script>
+<script>
+{
+const M = window.LVModel;
+const nf = (d) => new Intl.NumberFormat("es-AR", { maximumFractionDigits: d, minimumFractionDigits: d });
+const usd = (x) => "USD " + nf(0).format(Math.round(x));
+const musd = (x, d = 1) => (x < 0 ? "−" : "") + "USD " + nf(d).format(Math.abs(x) / 1e6) + " M";
+const pct = (x, d = 1) => (isNaN(x) ? "n/d" : nf(d).format(x * 100) + " %");
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+
+function applyVars(v) {
+  const p = M.clone(M.BASE);
+  const cf = 1 + v.cap / 100;
+  p.obras.forEach((o) => { if (o.gl != null) o.gl *= cf; else o.usd *= cf; });
+  const rf = v.fee / 12; Object.values(p.units).forEach((u) => (u.rentArs *= rf)); p.occUnits = v.ocu / 100;
+  p.tarifaArs = v.tar * 1e6; p.occBeds = v.occ / 100; p.saludRev = v.sal; p.exitMult = v.exit; p.debtPct = v.debt / 100; p.rate = v.rate / 100;
+  return p;
+}
+const DEF = { cap: 0, fee: 12, ocu: 90, tar: 6, occ: 90, sal: 1200000, exit: 9, debt: 30, rate: 12 };
+const B = M.run();
+const C = B.C, S = B.S;
+let _c = 0, eqPay = null; B.rows.forEach((r) => { const pr = _c; _c += r.cfEq - r.tv; if (eqPay === null && pr < 0 && _c >= 0) eqPay = r.t - 1 + -pr / (r.cfEq - r.tv); });
+// Escenario con terreno comprado: el contado sale del capital propio
+const eqLand = (r) => r.irrLandEq;
+
+// ---------- hero ----------
+$("heroKpis").innerHTML = [
+  [musd(C.total), "inversión total (2 fases)"],
+  [pct(B.irr), "TIR del proyecto en USD"],
+  [pct(B.irrInvEq), "TIR del inversor"],
+  [nf(1).format(B.moicEq) + "×", "múltiplo del capital"],
+  [musd(-B.peakEq), "capital propio requerido"],
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+
+// ---------- gallery ----------
+const gal = $("gal");
+const step = (d) => gal.scrollBy({ left: d * gal.firstElementChild.getBoundingClientRect().width, behavior: "smooth" });
+$("gPrev").onclick = () => step(-1); $("gNext").onclick = () => step(1);
+gal.tabIndex = 0; gal.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); });
+
+// ---------- CAPEX ----------
+$("capexTitle").textContent = `Presupuesto de inversión: ${musd(C.total)} en dos fases`;
+const crow = (n, m2, u, a, b, cls = "") => `<tr class="${cls}"><td>${n}</td><td class="n">${m2 ? nf(0).format(m2) : ""}</td><td class="n">${u ? nf(0).format(u) : ""}</td><td class="n">${a ? usd(a) : ""}</td><td class="n">${b ? usd(b) : ""}</td></tr>`;
+let rows = C.lines.map((l) => crow(esc(l.n), l.m2, l.usd, l.fase === 1 ? l.cost : 0, l.fase === 2 ? l.cost : 0)).join("");
+rows += crow("<b>Subtotal obras</b>", 0, 0, C.f1, C.f2, "tot");
+rows += crow("Gerenciamiento y dirección de obra (8 %)", 0, 0, C.ger1, C.ger2);
+rows += crow("Proyecto ejecutivo, estudios y habilitaciones (5 %)", 0, 0, C.soft1, C.soft2);
+rows += crow("Tecnología: BMS, domótica, llamado de enfermería, CCTV, red, solar", 0, 0, B.p.tech, B.p.techF2);
+rows += crow("Equipamiento médico y ambulancia", 0, 0, B.p.medEq, 0);
+rows += crow("Mobiliario y equipamiento (cocina, lavandería, habitaciones)", 0, 0, B.p.ffe, 0);
+rows += crow("Imprevistos (7 %)", 0, 0, C.cont1, C.cont2);
+rows += crow("Pre-operativos y capital de trabajo", 0, 0, B.p.preop, 0);
+rows += crow("<b>Total</b>", 0, 0, C.F1, C.F2, "tot");
+$("capexTable").tBodies[0].innerHTML = rows;
+$("capexBig").textContent = musd(C.total, 2);
+const m2tot = C.lines.reduce((a, l) => a + (l.m2 || 0), 0);
+$("capexPer").textContent = `${nf(0).format(m2tot)} m² cubiertos y semicubiertos · ${usd(C.total / m2tot)}/m² con todo incluido · fase 1 ${musd(C.F1)}, fase 2 ${musd(C.F2)}`;
+const groups = [
+  ["Salud y residencia", C.lines.filter((l) => ["salud", "resid"].includes(l.id)).reduce((a, l) => a + l.cost, 0) + B.p.medEq],
+  ["Viviendas (60 unidades)", C.lines.filter((l) => ["deptos", "casas1", "casas2"].includes(l.id)).reduce((a, l) => a + l.cost, 0)],
+  ["Servicios, hotel y club", C.lines.filter((l) => ["serv", "semi", "club"].includes(l.id)).reduce((a, l) => a + l.cost, 0) + B.p.ffe],
+  ["Infraestructura", C.lines.find((l) => l.id === "infra").cost],
+  ["Tecnología AZ INTEGRA", B.p.tech + B.p.techF2],
+  ["Gestión, proyecto, imprevistos y arranque", C.ger1 + C.ger2 + C.soft1 + C.soft2 + C.cont1 + C.cont2 + B.p.preop],
+];
+const gmax = Math.max(...groups.map((g) => g[1]));
+$("capexBars").innerHTML = groups.map(([k, v]) => `<div class="bar"><span>${k}</span><span>${musd(v, 2)} · ${pct(v / C.total, 0)}</span><i><b style="width:${(v / gmax) * 100}%"></b></i></div>`).join("");
+
+// ---------- ingresos ----------
+$("revTitle").textContent = `Ingresos estabilizados: ${musd(S.rev)} por año y ${musd(S.ebitda, 2)} de EBITDA`;
+const smax = Math.max(...S.seg.map((s) => s.rev));
+$("segBars").innerHTML = S.seg.map((s) => `<div class="bar"><span>${s.k}</span><span>${usd(s.rev)} · EBITDA ${usd(s.ebitda)}</span><i><b style="width:${(s.rev / smax) * 100}%"></b></i><i style="height:6px;margin-top:-1px"><b class="l" style="width:${(Math.max(0, s.ebitda) / smax) * 100}%"></b></i></div>`).join("") +
+  `<div class="bar" style="margin-top:6px"><span>Estructura central (dirección, administración, comercial, seguros)</span><span>−${usd(B.p.central)}</span></div>`;
+const P = B.p, U = P.units;
+$("priceTable").tBodies[0].innerHTML = [
+  ["Alquiler casa jardín A con expensas (fase 1)", U.A.rentArs / P.fx, `${U.A.n} casas · $${nf(0).format(U.A.rentArs / 1e6)} M/mes`],
+  ["Alquiler casa jardín B con expensas", U.B.rentArs / P.fx, `${U.B.n} casas · $${nf(0).format(U.B.rentArs / 1e6)} M/mes`],
+  ["Alquiler casa jardín (fase 2)", U.A2.rentArs / P.fx, `${U.A2.n} casas · $${nf(0).format(U.A2.rentArs / 1e6)} M/mes`],
+  ["Alquiler departamento 1 dormitorio", U.D1.rentArs / P.fx, `${U.D1.n} deptos · $${nf(0).format(U.D1.rentArs / 1e6)} M/mes`],
+  ["Alquiler departamento 2 dormitorios", U.D2.rentArs / P.fx, `${U.D2.n} deptos · $${nf(1).format(U.D2.rentArs / 1e6)} M/mes`],
+  ["Habitación en residencia de cuidados", P.tarifaArs / P.fx, `${P.beds} hab. al ${pct(P.occBeds, 0)} · $${nf(0).format(P.tarifaArs / 1e6)} M/mes`],
+  ["Centro de día", P.diaTarifa, `por mes · ${P.diaPlazas} plazas`],
+  ["Suite de hotel", P.adr, `por noche · ${pct(P.occHotel, 0)} ocupación`],
+  ["Telemonitoreo para casas del loteo", P.teleFee, `por mes · ${P.teleN} abonados`],
+  ["Abono Club de Bienestar", P.clubFee, `por mes · ${P.clubN} socios`],
+].map(([a, b, c]) => `<tr><td>${a}</td><td class="n">${usd(b)}</td><td>${c}</td></tr>`).join("");
+
+// ---------- flujo ----------
+$("flowTitle").textContent = `Flujo de fondos: el capital propio toca su máximo de ${musd(-B.peakEq)} en 2028 y se recupera en ${Math.floor(2027 + eqPay)}`;
+function svgEl(svg) { return { W: svg.clientWidth, H: svg.clientHeight }; }
+const css = (v) => getComputedStyle(document.documentElement).getPropertyValue(v).trim();
+function drawFlow() {
+  const svg = $("flowFig").firstElementChild, { W, H } = svgEl(svg);
+  const R = B.rows, narrow = W < 520;
+  const padL = narrow ? 40 : 64, padR = 12, padT = 14, padB = 28;
+  const ops = R.map((r) => r.ebitda + r.maint), sales = R.map((r) => r.fees + r.turn), capx = R.map((r) => r.capex), tax = R.map((r) => r.tax);
+  let cum = 0; const cumE = R.map((r) => (cum += r.cfEq - r.tv));
+  const hi = Math.max(...R.map((r, i) => Math.max(0, ops[i]) + sales[i]), ...cumE) * 1.1, lo = Math.min(...R.map((r, i) => capx[i] + tax[i] + Math.min(0, ops[i])), ...cumE) * 1.08;
+  const y = (v) => padT + ((hi - v) / (hi - lo)) * (H - padT - padB);
+  const bw = (W - padL - padR) / R.length, x = (i) => padL + i * bw;
+  let g = "";
+  const tickStep = 2e6; for (let t = Math.ceil(lo / tickStep) * tickStep; t <= hi; t += tickStep) g += `<line x1="${padL}" x2="${W - padR}" y1="${y(t)}" y2="${y(t)}" stroke="${t === 0 ? css("--mute") : css("--line")}"/><text x="${padL - 6}" y="${y(t) + 4}" text-anchor="end" font-size="12" fill="${css("--mute")}">${nf(0).format(t / 1e6)}${narrow ? "" : " M"}</text>`;
+  R.forEach((r, i) => {
+    const w = bw * 0.62, xx = x(i) + (bw - w) / 2;
+    const seg = (a, b, col, tip) => (Math.abs(b - a) > 1 ? `<rect x="${xx}" y="${y(Math.max(a, b))}" width="${w}" height="${Math.abs(y(a) - y(b))}" fill="${col}"><title>${r.year}: ${tip} ${usd(b - a)}</title></rect>` : "");
+    let up = 0, dn = 0;
+    if (ops[i] > 0) { g += seg(0, ops[i], "#3d5a8a", "EBITDA"); up = ops[i]; } else if (ops[i] < 0) { g += seg(0, ops[i], "#3d5a8a", "EBITDA"); dn = ops[i]; }
+    g += seg(up, up + sales[i], "#a6c61a", "preventa y rotación");
+    g += seg(dn, dn + capx[i], css("--terra"), "obra"); dn += capx[i];
+    g += seg(dn, dn + tax[i], "#8a94a6", "impuestos");
+    if (!narrow || i % 3 === 0) g += `<text x="${x(i) + bw / 2}" y="${H - 8}" text-anchor="middle" font-size="12" fill="${css("--mute")}">${narrow ? "’" + String(r.year).slice(2) : r.year}</text>`;
+  });
+  g += `<polyline fill="none" stroke="${css("--ink")}" stroke-width="2.5" points="${cumE.map((c, i) => `${x(i) + bw / 2},${y(c)}`).join(" ")}"/>`;
+  cumE.forEach((c, i) => (g += `<circle cx="${x(i) + bw / 2}" cy="${y(c)}" r="3" fill="${css("--ink")}"><title>${R[i].year}: acumulado ${usd(c)}</title></circle>`));
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+const roFlow = new ResizeObserver(drawFlow); roFlow.observe($("flowFig"));
+{
+  const R = B.rows, hd = (t) => `<th class="n">${t}</th>`;
+  const line = (lab, f, cls = "") => `<tr class="${cls}"><td>${lab}</td>${R.map((r) => `<td class="n">${nf(0).format(f(r) / 1000)}</td>`).join("")}</tr>`;
+  $("flowTable").innerHTML = `<thead><tr><th>USD miles</th>${R.map((r) => hd(r.year)).join("")}</tr></thead><tbody>` +
+    line("Obra (CAPEX)", (r) => r.capex) + line("Preventa de derechos", (r) => r.fees) + line("Rotación de derechos", (r) => r.turn) + line("Ingresos operativos", (r) => r.rev) + line("EBITDA", (r) => r.ebitda) + line("Mantenimiento de capital", (r) => r.maint) + line("Impuesto a las ganancias", (r) => r.tax) + line("Valor de salida", (r) => r.tv) +
+    line("Flujo del proyecto", (r) => r.cf, "tot") + line("Deuda neta (desembolsos, intereses, amortización)", (r) => r.debt) + line("Flujo del capital propio", (r) => r.cfEq, "tot") + "</tbody>";
+}
+
+// ---------- retornos ----------
+const scen = (lab, what, mod) => { const p = M.clone(M.BASE); mod(p); const r = M.run(p); return { lab, what, r }; };
+const pes = (p) => { p.obras.forEach((o) => (o.gl != null ? (o.gl *= 1.15) : (o.usd *= 1.15))); p.tarifaArs *= 0.8; Object.values(p.units).forEach((u) => (u.rentArs *= 0.75)); p.occUnits = 0.8; p.occBeds = 0.85; p.extViandas *= 0.6; p.rehabRev *= 0.7; p.saludRev *= 0.8; p.ramp = [0, 0, 0.35, 0.6, 0.8, 0.92, 1]; p.exitMult = 7.5; };
+const opt = (p) => { p.obras.forEach((o) => (o.gl != null ? (o.gl *= 0.95) : (o.usd *= 0.95))); p.occUnits = 0.95; p.occBeds = 0.95; p.saludRev *= 1.1; p.exitMult = 10; };
+const SC = [
+  scen("Base · terreno aportado", "Supuestos de este documento", () => {}),
+  scen("Base · terreno comprado", `Compra al contado del terreno en 2027 (${musd(M.BASE.land, 2)})`, (p) => {}),
+  scen("Pesimista", "Obra +15 %, alquileres −25 % y ocupación de viviendas 80 %, residencia −20 % y 85 % ocupada, servicios externos −30 a −40 %, centro de salud −20 %, un año más de llenado, salida 7,5×", pes),
+  scen("Optimista", "Obra −5 % (construcción en seco en viviendas), ocupación 95 % en viviendas y residencia, centro de salud +10 %, salida 10×", opt),
+  scen("Sin deuda", "Todo con capital propio", (p) => { p.debtPct = 0; }),
+];
+const sRow = (s, i) => { const r = s.r, land = i === 1; return `<tr${i === 0 ? ' class="tot"' : ""}><td>${s.lab}</td><td>${s.what}</td><td class="n">${pct(land ? r.irrLand : r.irr)}</td><td class="n">${pct(land ? r.irrLandEq : r.irrInvEq)}</td><td class="n ${(land ? r.npvLand : r.npv) < 0 ? "neg" : "pos"}">${musd(land ? r.npvLand : r.npv, 2)}</td><td class="n">${musd(-(r.peakEq) + (land ? M.BASE.land : 0))}</td></tr>`; };
+$("scenTable").tBodies[0].innerHTML = SC.map(sRow).join("");
+$("retTitle").textContent = `Retornos: TIR del proyecto ${pct(B.irr)} en dólares, ${pct(B.irrInvEq)} para el inversor`;
+// breakeven: cuánto pueden bajar los alquileres (viviendas y residencia) antes de que el VAN sea cero
+function solve(f) { let lo = -0.9, hi = 0.8; for (let i = 0; i < 60; i++) { const m = (lo + hi) / 2; if (f(m) > 0) hi = m; else lo = m; } return (lo + hi) / 2; }
+const beRent = solve((k) => { const p = M.clone(M.BASE); Object.values(p.units).forEach((u) => (u.rentArs *= 1 + k)); p.tarifaArs *= 1 + k; return M.run(p).npv; });
+const beHouse = solve((k) => { const p = M.clone(M.BASE); Object.values(p.units).forEach((u) => (u.rentArs *= 1 + k)); return M.run(p).npv; });
+$("retLead").textContent = `Con los precios de muy alta gama definidos por el sponsor, el capital propio se multiplica ${nf(1).format(B.moicEq)} veces en 15 años y se recupera en ${nf(1).format(eqPay)} años desde el inicio de obra, sin contar la salida. El VAN al 12 % es de ${musd(B.npv, 1)}. Margen de seguridad: los alquileres de casas y la tarifa de la residencia podrían ser ${pct(-beRent, 0)} más bajos (o solo los de las casas, ${pct(-beHouse, 0)}) antes de que el proyecto deje de cubrir un 12 % en dólares. La clave del negocio es demostrar que existe ese público dispuesto a pagar $12 millones por mes.`;
+$("retKpis").innerHTML = [
+  [pct(B.irr), "TIR del proyecto (sin deuda)"],
+  [pct(B.irrEq), "TIR del capital propio (30 % deuda)"],
+  [pct(B.irrInvEq), "TIR del inversor tras la cascada"],
+  [musd(B.npv, 2), "VAN del proyecto al 12 %", B.npv < 0 ? "neg" : "pos"],
+  [nf(1).format(B.moicEq) + "×", "múltiplo del capital del inversor"],
+  [nf(1).format(eqPay) + " años", "recupero del capital sin valor de salida"],
+].map(([b, s, c]) => `<div><b class="${c || ""}">${b}</b><span>${s}</span></div>`).join("");
+
+// ---------- uso de fondos ----------
+const debtAmt = B.debt, eq = -B.peakEq, opCash = B.rows.slice(2, 4).reduce((a, r) => a + r.ebitda, 0);
+$("useTitle").textContent = `Fuentes de la fase 1: capital ${musd(eq)} y deuda ${musd(debtAmt)}`;
+const uses = [["Obra de fase 1 (edificios e infraestructura)", C.f1 + C.ger1 + C.soft1], ["Tecnología, equipamiento médico y mobiliario", C.eq1], ["Imprevistos", C.cont1], ["Pre-operativos y capital de trabajo", B.p.preop]];
+const umax = Math.max(...uses.map((u) => u[1]));
+$("useBars").innerHTML = uses.map(([k, v]) => `<div class="bar"><span>${k}</span><span>${musd(v, 2)}</span><i><b style="width:${(v / umax) * 100}%"></b></i></div>`).join("") + `<p class="small mute" style="margin-top:8px">Total fase 1: ${musd(C.F1, 2)}. EBITDA de los dos primeros años de rampa (2029–2030): ${musd(opCash, 2)}, que financia la fase 2.</p>`;
+document.querySelectorAll(".landT").forEach((e) => (e.textContent = nf(0).format(M.BASE.land)));
+$("landV").textContent = nf(2).format(M.BASE.land / 1e6) + " M";
+
+// ---------- riesgo ----------
+const MC = M.monteCarlo(undefined, 4000, 7);
+const irrs = MC.irrs, q = (a, x) => a[Math.floor(x * (a.length - 1))];
+const pBelow = irrs.filter((x) => x < M.BASE.rate).length / irrs.length;
+const eqI = MC.eqIrrs;
+$("riskTitle").textContent = `Riesgo: en el 95 % de los escenarios la TIR del proyecto supera ${pct(MC.irrP5)}`;
+$("riskKpis").innerHTML = [
+  [pct(MC.irrP50), "TIR mediana simulada"],
+  [pct(MC.irrP5) + " – " + pct(MC.irrP95), "rango de TIR (5 %–95 %)"],
+  [musd(MC.var95, 2), "VaR 95 % del VAN (media − percentil 5)"],
+  [pct(irrs.filter((x) => x < 0).length / irrs.length, 1), "probabilidad de perder capital (TIR < 0)"],
+  [pct(q(eqI, 0.05)), "TIR del inversor en el percentil 5"],
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join("");
+function drawHist() {
+  const svg = $("histFig").firstElementChild, { W, H } = svgEl(svg), padB = 30, padT = 12, padL = 10, padR = 10;
+  const lo = Math.floor(q(irrs, 0.001) * 100) / 100, hi = Math.ceil(q(irrs, 0.999) * 100) / 100, nb = W < 520 ? 18 : 30, bw = (hi - lo) / nb;
+  const cnt = Array(nb).fill(0); irrs.forEach((v) => { const k = Math.min(nb - 1, Math.max(0, Math.floor((v - lo) / bw))); cnt[k]++; });
+  const cm = Math.max(...cnt), x = (v) => padL + ((v - lo) / (hi - lo)) * (W - padL - padR), y = (c) => H - padB - (c / cm) * (H - padB - padT - 18);
+  let g = cnt.map((c, i) => { const v0 = lo + i * bw; return `<rect x="${x(v0) + 1}" y="${y(c)}" width="${Math.max(1, x(v0 + bw) - x(v0) - 2)}" height="${H - padB - y(c)}" rx="2" fill="${v0 + bw <= MC.irrP5 ? css("--terra") : "#3d5a8a"}"/>`; }).join("");
+  const mk = (v, lab, anchor) => `<line x1="${x(v)}" x2="${x(v)}" y1="${padT}" y2="${H - padB}" stroke="${css("--ink")}" stroke-dasharray="4 3"/><text x="${x(v) + (anchor === "end" ? -5 : 5)}" y="${padT + 10}" font-size="12" text-anchor="${anchor}" fill="${css("--ink")}">${lab}</text>`;
+  g += mk(B.irr, "caso base " + pct(B.irr), "start") + mk(MC.irrP5, "P5 " + pct(MC.irrP5), "end");
+  for (let t = Math.ceil(lo * 50) / 50; t <= hi; t += 0.02) if (x(t) > 16 && x(t) < W - 18) g += `<text x="${x(t)}" y="${H - 10}" text-anchor="middle" font-size="12" fill="${css("--mute")}">${nf(0).format(t * 100)} %</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+const roHist = new ResizeObserver(drawHist); roHist.observe($("histFig"));
+const TV = [
+  ["Alquiler de viviendas", (p, k) => Object.values(p.units).forEach((u) => (u.rentArs *= k))],
+  ["Costo de obra", (p, k) => p.obras.forEach((o) => (o.gl != null ? (o.gl *= 2 - k) : (o.usd *= 2 - k)))],
+  ["Múltiplo de salida", (p, k) => (p.exitMult *= k)],
+  ["Tarifa de residencia", (p, k) => (p.tarifaArs *= k)],
+  ["Ocupación de viviendas", (p, k) => (p.occUnits = Math.min(0.99, p.occUnits * k))],
+  ["Costo laboral en USD", (p, k) => (p.staffCost *= 2 - k)],
+  ["Ocupación residencia", (p, k) => (p.occBeds = Math.min(0.99, p.occBeds * k))],
+  ["Facturación Centro de Salud", (p, k) => (p.saludRev *= k)],
+  ["Tipo de cambio", (p, k) => (p.fx *= 2 - k)],
+  ["Servicios externos", (p, k) => { p.extViandas *= k; p.rehabRev *= k; }],
+].map(([n, f]) => { const a = M.clone(M.BASE), b = M.clone(M.BASE); f(a, 0.9); f(b, 1.1); return { n, lo: M.run(a).npv - B.npv, hi: M.run(b).npv - B.npv }; }).sort((u, v) => Math.abs(v.hi - v.lo) - Math.abs(u.hi - u.lo));
+$("riskNote").textContent = `Lectura: el riesgo de perder el capital es bajo porque el activo físico y la renta recurrente sostienen el valor; el riesgo real es que el mercado no convalide precios de muy alta gama. En ${pct(pBelow, 0)} de los escenarios la TIR del proyecto queda debajo del 12 % exigido, y la mediana simulada (${pct(MC.irrP50)}) está por debajo del caso base porque los rangos penalizan más el sobrecosto y la baja de precios que lo contrario. Las tres variables que más mueven el resultado son: ${TV.slice(0, 3).map((t) => t.n.toLowerCase()).join(", ").replace(/, ([^,]*)$/, " y $1")}: el plan las controla con estudio de demanda y reservas firmadas antes de construir, contrato de obra a costo + fee y apertura escalonada de la fase 2.`;
+function drawTorn() {
+  const svg = $("tornFig").firstElementChild, { W, H } = svgEl(svg), narrow = W < 520;
+  const labW = narrow ? 120 : 190, padR = 70, padT = 6, rowH = (H - padT - 22) / TV.length;
+  const m = Math.max(...TV.map((t) => Math.max(Math.abs(t.lo), Math.abs(t.hi)))), cx = labW + (W - labW - padR) / 2, sc = (W - labW - padR) / 2 / m;
+  let g = `<line x1="${cx}" x2="${cx}" y1="${padT}" y2="${H - 20}" stroke="${css("--mute")}"/>`;
+  TV.forEach((t, i) => {
+    const yy = padT + i * rowH, h = rowH * 0.6, y0 = yy + (rowH - h) / 2;
+    const bar = (v, col) => `<rect x="${Math.min(cx, cx + v * sc)}" y="${y0}" width="${Math.abs(v * sc)}" height="${h}" rx="2" fill="${col}"/>`;
+    g += `<text x="${labW - 8}" y="${y0 + h / 2 + 4}" text-anchor="end" font-size="${narrow ? 12 : 13}" fill="${css("--ink")}">${narrow ? t.n.replace("Facturación ", "").replace(" de uso", "") : t.n}</text>`;
+    g += bar(t.lo, css("--terra")) + bar(t.hi, "#a6c61a");
+    const right = Math.max(t.lo, t.hi);
+    g += `<text x="${cx + right * sc + 6}" y="${y0 + h / 2 + 4}" font-size="12" fill="${css("--mute")}">±${nf(1).format(Math.abs(t.hi - t.lo) / 2e6)} M</text>`;
+  });
+  g += `<text x="${cx}" y="${H - 4}" text-anchor="middle" font-size="12" fill="${css("--mute")}">cambio del VAN · verde: variable 10 % más favorable · terracota: 10 % menos</text>`;
+  svg.setAttribute("viewBox", `0 0 ${W} ${H}`); svg.innerHTML = g;
+}
+const roTorn = new ResizeObserver(drawTorn); roTorn.observe($("tornFig"));
+
+// ---------- simulador ----------
+let land = "ap";
+const fmtO = { cap: (v) => (v > 0 ? "+" : "") + v + " %", fee: (v) => "$" + nf(1).format(v) + " M · " + usd(v * 1e6 / M.BASE.fx), ocu: (v) => v + " %", tar: (v) => "$" + nf(2).format(v) + " M · " + usd(v * 1e6 / M.BASE.fx), occ: (v) => v + " %", sal: (v) => musd(v, 2), exit: (v) => nf(1).format(v) + "×", debt: (v) => v + " %", rate: (v) => nf(1).format(v) + " %" };
+function sim() {
+  const v = {}; Object.keys(DEF).forEach((k) => { v[k] = +$("v_" + k).value; $("o_" + k).textContent = fmtO[k](v[k]); });
+  const r = M.run(applyVars(v)), L = land === "co";
+  const inv = L ? r.irrLandEq : r.irrInvEq, npv = L ? r.npvLand : r.npv;
+  $("s_inv").textContent = pct(inv);
+  $("s_dl").innerHTML = [
+    ["TIR del proyecto", pct(L ? r.irrLand : r.irr)],
+    ["TIR del capital propio", pct(L ? r.irrLandEq : r.irrEq)],
+    [`VAN al ${nf(1).format(v.rate)} %`, musd(npv, 2)],
+    ["Múltiplo del capital", nf(2).format(r.moicEq) + "×"],
+    ["Capital propio máximo", musd(-r.peakEq + (L ? r.p.land : 0))],
+    ["Inversión total", musd(r.C.total)],
+    ["EBITDA estabilizado", musd(r.S.ebitda, 2)],
+  ].map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join("");
+}
+Object.keys(DEF).forEach((k) => $("v_" + k).addEventListener("input", sim));
+const setLand = (m) => { land = m; $("t_ap").classList.toggle("on", m === "ap"); $("t_co").classList.toggle("on", m === "co"); sim(); };
+$("t_ap").onclick = () => setLand("ap"); $("t_co").onclick = () => setLand("co");
+$("reset").onclick = () => { Object.entries(DEF).forEach(([k, v]) => ($("v_" + k).value = v)); setLand("ap"); };
+sim();
+}
+</script>
+</body>
+</html>
